@@ -47,6 +47,18 @@
 #a2hs .go{background:var(--gold-grad);color:#3a2a06}
 #a2hs .later{background:var(--cream-2);color:var(--muted)}
 @media(max-width:540px){#a2hs{flex-wrap:wrap}#a2hs .btns{width:100%}#a2hs .go,#a2hs .later{flex:1}}
+.downloadapp{padding:64px 0;background:var(--cream-2)}
+.downloadapp h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:.2em 0 .3em}
+.da-intro{color:var(--muted);max-width:620px;margin-bottom:28px}
+.da-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.da-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.da-card h3{font-size:1.3rem;margin:.5em 0 .5em}
+.da-ico{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:13px;background:var(--gold-soft);color:var(--gold-deep)}
+.da-card ol{margin:.2em 0 0 1.1em;color:var(--ink);line-height:1.85}
+.da-card p{color:var(--muted);margin:.3em 0}
+.da-btn{margin-top:12px;padding:12px 22px;border-radius:12px;background:var(--gold-grad);color:#3a2a06;font-weight:600}
+.da-note{font-size:.85rem;margin-top:10px}
+@media(max-width:700px){.da-grid{grid-template-columns:1fr}}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{overflow-x:hidden;font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -408,7 +420,7 @@ footer li a:hover{color:var(--gold-light)}
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#winkel">Winkel</a><a href="#aanbiedingen">Aanbiedingen</a><a href="#over-ons">Over ons</a><a href="#contact">Contact</a><a href="#" id="menuInstall">📲 App installeren</a>
+    <a href="#winkel">Winkel</a><a href="#aanbiedingen">Aanbiedingen</a><a href="#over-ons">Over ons</a><a href="#contact">Contact</a><a href="#download-app" id="menuInstall">📲 Download als app</a>
     <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" class="js-search" placeholder="Zoek producten…" aria-label="Zoek producten"></label>
   </div>
 </header>
@@ -538,6 +550,32 @@ footer li a:hover{color:var(--gold-light)}
               <button class="btn btn-dark" type="submit">Aanmelden</button>
             </form>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download-app" class="downloadapp">
+    <div class="wrap">
+      <p class="eyebrow">Onze app</p>
+      <h2>Download de app</h2>
+      <p class="da-intro">Zet Shahed al Sham op je beginscherm — snel, handig en met je logo, net als een echte app. Kies je toestel:</p>
+      <div class="da-grid">
+        <div class="da-card">
+          <div class="da-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 1.43c0 1.14-.42 2.2-1.12 3-.76.88-2 1.56-3.04 1.48-.14-1.1.44-2.24 1.1-2.98.76-.86 2.08-1.5 3.06-1.5zM20.5 17.1c-.56 1.3-.83 1.88-1.56 3.02-1.02 1.6-2.46 3.6-4.24 3.62-1.58.02-1.98-1.02-4.12-1-2.14.02-2.58 1.02-4.16 1-1.78-.02-3.14-1.82-4.16-3.42-2.85-4.44-3.19-9.8-1.41-12.64 1-1.42 2.58-2.32 4.06-2.32 1.5 0 2.44 1.02 3.68 1.02 1.2 0 1.93-1.02 3.68-1.02 1.32 0 2.72.72 3.72 1.96-3.27 1.8-2.74 6.46.18 7.26z"/></svg></div>
+          <h3>iPhone / iPad</h3>
+          <ol>
+            <li>Open deze site in <b>Safari</b>.</li>
+            <li>Tik onderaan op het <b>deel-icoon</b> (vierkantje met pijl omhoog).</li>
+            <li>Kies <b>Zet op beginscherm</b>.</li>
+          </ol>
+        </div>
+        <div class="da-card">
+          <div class="da-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 6v8m0 0 3-3m-3 3-3-3"/></svg></div>
+          <h3>Android</h3>
+          <p>Installeer met één tik:</p>
+          <button class="da-btn" id="androidInstall">App installeren</button>
+          <p class="da-note" id="androidNote" style="display:none">Lukt de knop niet? Open het menu (⋮) van je browser en kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</p>
         </div>
       </div>
     </div>
@@ -866,7 +904,9 @@ renderCats();renderFeatured();renderGrid();renderCart();
   function doInstall(){ if(dp){ dp.prompt(); dp.userChoice.then(function(){ dp=null; hideBanner(); }); } else { showBanner(); } }
   if(go) go.addEventListener('click',doInstall);
   if(later) later.addEventListener('click',function(){ localStorage.setItem('a2hs_snooze',Date.now()); hideBanner(); });
-  if(menuInstall) menuInstall.addEventListener('click',function(e){ e.preventDefault(); showBanner(); if(dp) doInstall(); });
+  if(menuInstall) menuInstall.addEventListener('click',function(){ var mm=document.getElementById('mobileMenu'); if(mm) mm.classList.remove('on'); hideBanner(); });
+  var aInstall=document.getElementById('androidInstall'), aNote=document.getElementById('androidNote');
+  if(aInstall) aInstall.addEventListener('click',function(){ if(dp){ dp.prompt(); dp.userChoice.then(function(){dp=null;}); } else if(aNote){ aNote.style.display='block'; } });
   if(!isStandalone && isIOS && !snoozed()) setTimeout(showBanner,2500);
 })();
 </script>
