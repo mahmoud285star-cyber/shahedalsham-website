@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shahed al Sham — Cadeaus, eeuwige rozen, speelgoed & accessoires</title>
+<meta name="description" content="Shahed al Sham: een zorgvuldig gekozen assortiment cadeaus, eeuwige rozen, speelgoed, horloges, beauty en fotolijsten. Kwaliteit, stijl en betaalbare prijzen.">
+<meta name="theme-color" content="#C9962B">
+<link rel="canonical" href="https://shahedalsham.com/">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<meta property="og:title" content="Shahed al Sham">
+<meta property="og:description" content="Cadeaus, eeuwige rozen, speelgoed & accessoires — kwaliteit, stijl en betaalbare prijzen.">
+<meta property="og:url" content="https://shahedalsham.com/">
+<meta property="og:image" content="https://shahedalsham.com/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF6EA; --cream-2:#F4EAD2; --paper:#FFFDF8;
+  --gold:#C9962B; --gold-light:#F2CF6B; --gold-deep:#94680F; --gold-soft:#F6E7BF;
+  --ink:#1E1810; --muted:#7A6A4F; --line:#EADBB8; --ok:#3E7A4E; --warn:#9A3B1E;
+  --gold-grad:linear-gradient(135deg,#F8DE86 0%,#E9B949 38%,#C9962B 70%,#A87818 100%);
+  --radius:14px; --shadow:0 1px 2px rgba(80,55,10,.06),0 10px 28px rgba(80,55,10,.10);
+  --script:"Great Vibes",cursive; --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{overflow-x:hidden;font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.005em;line-height:1.05}
+h1,h2,h3,.hero-stats b,.values b{font-variant-numeric:lining-nums}
+.script{font-family:var(--script);font-weight:400;letter-spacing:0}
+.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 28px;border-radius:999px;font-weight:600;font-size:.95rem;transition:filter .2s,background .2s,color .2s,transform .15s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold-grad);color:var(--ink);box-shadow:0 6px 18px rgba(201,150,43,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:hover{filter:brightness(1.06);box-shadow:0 8px 24px rgba(201,150,43,.45)}
+.btn-dark{background:var(--ink);color:var(--gold-light)}
+.btn-dark:hover{background:#33291b}
+.btn-ghost{border:1.5px solid var(--gold);color:var(--gold-deep)}
+.btn-ghost:hover{background:var(--gold);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+/* Divider met blaadje, zoals op het visitekaartje */
+.divider{display:flex;align-items:center;gap:14px;color:var(--gold)}
+.divider:before,.divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.divider svg{flex:none}
+
+/* Topbar + header */
+.topbar{background:var(--ink);color:var(--gold-light);font-size:.8rem;text-align:center;padding:9px 16px;letter-spacing:.04em}
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,234,.94);backdrop-filter:saturate(1.3) blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:30px;height:78px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:50px;height:50px;border-radius:50%;object-fit:cover;transform:scale(1.09);box-shadow:0 4px 14px rgba(201,150,43,.35)}
+.logo-clip{width:50px;height:50px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 1.5px var(--gold-light),0 4px 14px rgba(201,150,43,.35)}
+.logo-clip img{box-shadow:none}
+.logo b{font-family:var(--script);font-weight:400;font-size:2rem;line-height:1;color:var(--ink);white-space:nowrap}
+.menu{display:flex;gap:28px;font-size:.92rem;font-weight:500}
+.menu a{position:relative;padding:4px 0}
+.menu a:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+.menu a:hover:after{transform:scaleX(1)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.search{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:0 15px;height:44px;width:260px;transition:border-color .2s}
+.search:focus-within{border-color:var(--gold)}
+.search input{border:0;outline:0;background:none;width:100%;font-size:.9rem}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.icon-btn:hover{background:var(--gold-soft)}
+.badge{position:absolute;top:2px;right:0;min-width:19px;height:19px;border-radius:10px;background:var(--gold-grad);color:var(--ink);font-size:.68rem;font-weight:700;display:grid;place-items:center;padding:0 5px;border:2px solid var(--cream)}
+.badge[data-n="0"]{display:none}
+.burger{display:none}
+
+/* Hero */
+.hero{position:relative;padding:60px 0 76px;background:radial-gradient(900px 500px at 75% 45%,rgba(242,207,107,.35),transparent 70%),var(--cream)}
+.hero-frame{position:absolute;inset:22px;border:1.5px solid var(--gold);border-radius:4px;pointer-events:none;opacity:.7}
+.hero-frame:after{content:"";position:absolute;inset:6px;border:1px solid var(--gold-light);opacity:.6}
+.corner{position:absolute;width:180px;color:var(--gold);opacity:.85;pointer-events:none}
+.corner.tl{top:8px;left:8px}
+.corner.br{bottom:8px;right:8px;transform:rotate(180deg)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.hero .brand-script{font-family:var(--script);font-size:clamp(3.2rem,6.5vw,5.6rem);line-height:1;color:var(--ink);display:block;margin:10px 0 6px}
+.hero h1{font-size:clamp(2.1rem,3.8vw,3.2rem);margin:8px 0 18px}
+.hero h1 em{font-style:italic;color:var(--gold-deep)}
+.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:31em;margin-bottom:30px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:36px;margin-top:40px}
+.hero-stats b{display:block;font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1}
+.hero-stats span{font-size:.8rem;color:var(--muted)}
+.hero-visual{position:relative;display:grid;place-items:center;min-height:460px}
+.coin{position:relative;width:min(420px,80vw);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--gold-light),0 0 0 9px rgba(242,207,107,.25),0 30px 80px rgba(160,110,20,.35);animation:glow 5s ease-in-out infinite}
+.coin img{width:100%;height:100%;object-fit:cover;transform:scale(1.09)}
+.coin{background:#E9B949}
+@keyframes glow{50%{box-shadow:0 0 0 2px var(--gold-light),0 0 0 14px rgba(242,207,107,.18),0 30px 90px rgba(200,140,20,.45)}}
+.pchip{position:absolute;display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;box-shadow:var(--shadow);text-align:left;transition:transform .25s}
+.pchip:hover{transform:translateY(-3px)}
+.pchip img{width:56px;height:56px;border-radius:10px;object-fit:cover}
+.pchip small{display:block;font-size:.7rem;color:var(--muted)}
+.pchip b{display:block;font-size:.86rem;line-height:1.25;max-width:140px}
+.pchip .p{font-weight:700;color:var(--gold-deep);font-size:.9rem}
+.pchip .p s{color:var(--muted);font-weight:400;font-size:.78rem;margin-left:4px}
+.pc1{left:0;bottom:30px}
+.pc2{right:0;top:30px}
+
+/* Trust */
+.trust{background:var(--paper);border-block:1px solid var(--line)}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{display:flex;gap:14px;align-items:center;padding:24px 20px}
+.trust-item+.trust-item{border-left:1px solid var(--line)}
+.t-ico{flex:none;width:46px;height:46px;border-radius:50%;background:var(--gold-grad);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(201,150,43,.3)}
+.trust-item b{display:block;font-size:.92rem}
+.trust-item span{font-size:.82rem;color:var(--muted)}
+
+section.block{padding:88px 0}
+.section-head{text-align:center;margin:0 auto 44px;max-width:640px}
+.section-head h2{font-size:clamp(2.2rem,4vw,3.2rem);margin:10px 0 12px}
+.section-head h2 .script{font-size:1.25em;color:var(--gold-deep);font-weight:400}
+.section-head p{color:var(--muted)}
+.section-head .divider{max-width:260px;margin:14px auto 0}
+
+/* Categories */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.cat{text-align:center}
+.cat .ph{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1.5px var(--gold-light),0 0 0 6px rgba(242,207,107,.2),var(--shadow);transition:box-shadow .3s}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cat:hover img{transform:scale(1.07)}
+.cat:hover .ph{box-shadow:0 0 0 2px var(--gold),0 0 0 8px rgba(242,207,107,.35),var(--shadow)}
+.cat b{display:block;margin-top:16px;font-family:var(--serif);font-weight:600;font-size:1.2rem;line-height:1.15}
+.cat span{font-size:.8rem;color:var(--muted)}
+
+/* Product cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 22px}
+.card{display:flex;flex-direction:column;text-align:left;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:box-shadow .3s,transform .3s,border-color .3s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(120,85,15,.16);border-color:var(--gold-light)}
+.card .media{position:relative;aspect-ratio:1;overflow:hidden;background:#fff}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .4s}
+.card .media img.alt{position:absolute;inset:0;opacity:0}
+.card:hover .media img.main{transform:scale(1.04)}
+.card:hover .media img.alt{opacity:1}
+.tag{position:absolute;top:12px;left:12px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--paper);color:var(--gold-deep);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tag.sale{background:var(--ink);color:var(--gold-light)}
+.tag.out{background:#8a8172;color:#fff}
+.card .info{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+.card .catname{font-size:.7rem;color:var(--gold-deep);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.card h3{font-family:var(--sans);font-size:.98rem;font-weight:600;margin:5px 0 8px;line-height:1.35}
+.price{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-weight:700}
+.price .now{font-size:1.06rem}
+.price s{color:var(--muted);font-weight:400;font-size:.86rem}
+.price .now.sale{color:var(--warn)}
+.price .save{font-size:.74rem;font-weight:700;color:var(--ok);background:#E7F2E9;border-radius:6px;padding:2px 6px}
+.swatches{display:flex;gap:5px;margin-top:10px;align-items:center}
+.swatches i{width:22px;height:22px;border-radius:50%;background-size:cover;background-position:center;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.swatches em{font-style:normal;font-size:.76rem;color:var(--muted)}
+.add{margin-top:auto;padding-top:14px}
+.add button{width:100%;height:42px;border-radius:999px;background:var(--gold-soft);color:var(--ink);font-weight:600;font-size:.86rem;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s}
+.card:hover .add button,.add button:focus-visible{background:var(--gold-grad)}
+.add button:disabled{opacity:.5;cursor:not-allowed}
+.add button.done{background:var(--ok)!important;color:#fff}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)}
+
+/* Shop */
+#winkel{background:var(--paper);border-block:1px solid var(--line)}
+.shop-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--cream);font-size:.86rem;font-weight:500;transition:all .2s}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--gold-light);border-color:var(--ink)}
+.chip small{opacity:.6;margin-left:4px}
+.sort{display:flex;align-items:center;gap:10px;font-size:.86rem;color:var(--muted)}
+.sort select{height:40px;border-radius:12px;border:1px solid var(--line);background:var(--cream);padding:0 12px;color:var(--ink)}
+.result-count{font-size:.86rem;color:var(--muted);margin-bottom:20px}
+
+/* Story (zwart + goud, zoals het logo) */
+.story{background:radial-gradient(700px 500px at 20% 30%,rgba(201,150,43,.22),transparent 65%),#16110A;color:#E9DCC0}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.story .brand-script{font-family:var(--script);font-size:clamp(3rem,5vw,4.4rem);line-height:1;display:block;margin:10px 0 10px}
+.story h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:20px;color:#fff;font-weight:500}
+.story p{color:#CDBE9F;margin-bottom:16px;max-width:34em}
+.story .eyebrow{color:var(--gold-light)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px;padding-top:26px;border-top:1px solid rgba(242,207,107,.2)}
+.values b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--gold-light);margin-bottom:4px}
+.values span{font-size:.85rem;color:#A99A7C}
+.story-visual{display:grid;place-items:center}
+.story-visual .coin{width:min(380px,75vw)}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.contact-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:34px;position:relative}
+.contact-card h3{font-size:1.8rem;margin-bottom:8px}
+.contact-card p{color:var(--muted);margin-bottom:22px}
+.contact-list{display:grid;gap:10px}
+.contact-list a{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;transition:border-color .2s,background .2s}
+.contact-list a:hover{border-color:var(--gold);background:var(--gold-soft)}
+.ci{width:38px;height:38px;border-radius:50%;background:var(--gold-grad);color:var(--ink);display:grid;place-items:center;flex:none}
+.contact-list div{min-width:0;overflow-wrap:anywhere}
+.contact-list small{display:block;color:var(--muted);font-size:.76rem}
+.card-img{border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.newsletter{margin-top:26px;background:var(--gold-grad);border:0}
+.newsletter h3,.newsletter p{color:var(--ink)}
+.newsletter p{opacity:.8}
+.nl-form{display:flex;gap:8px}
+.nl-form input{flex:1;min-width:0;height:50px;border-radius:999px;border:0;padding:0 20px;background:#fff}
+
+footer{background:#16110A;color:#CDBE9F;padding:60px 0 28px;font-size:.88rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px}
+footer .logo b{color:var(--gold-light)}
+footer h4{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;color:var(--gold-light);font-weight:600}
+footer li{list-style:none;margin-bottom:9px}
+footer li a:hover{color:var(--gold-light)}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{width:42px;height:42px;border-radius:50%;background:var(--gold-grad);color:var(--ink);display:grid;place-items:center;transition:filter .2s,transform .2s}
+.socials a:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#8F8167;font-size:.8rem;padding-top:24px;border-top:1px solid rgba(242,207,107,.15)}
+
+/* Overlay, modal, drawer */
+.overlay{position:fixed;inset:0;background:rgba(30,24,16,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.overlay.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;z-index:70;left:50%;top:50%;width:min(1000px,94vw);max-height:92vh;overflow:auto;background:var(--paper);border-radius:22px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:all .3s;border:1px solid var(--line)}
+.modal.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto}
+.modal-grid{display:grid;grid-template-columns:1.05fr 1fr}
+.gallery{padding:20px;background:var(--cream-2)}
+.gallery .main-img{aspect-ratio:1;border-radius:14px;overflow:hidden;background:#fff}
+.gallery .main-img img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.thumbs button{width:62px;height:62px;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#fff}
+.thumbs button[aria-pressed="true"]{border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pinfo{padding:40px 36px;display:flex;flex-direction:column}
+.pinfo h2{font-size:2.3rem;margin:8px 0 12px}
+.pinfo .price .now{font-size:1.5rem}
+.pinfo p.desc{color:var(--muted);margin:16px 0 20px}
+.pinfo .variant-label{font-size:.85rem;font-weight:600;margin-bottom:8px}
+.qty-row{display:flex;gap:12px;margin:22px 0 18px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;height:50px;background:#fff}
+.qty button{width:44px;height:100%;font-size:1.2rem;color:var(--gold-deep)}
+.qty output{min-width:28px;text-align:center;font-weight:600}
+.qty-row .btn{flex:1}
+.perks{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:10px;font-size:.86rem}
+.perks div{display:flex;gap:10px;align-items:center}
+.perks svg{color:var(--gold-deep);flex:none}
+.stock{font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:8px;color:var(--ok)}
+.stock:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.stock.out{color:var(--warn)}.stock.out:before{background:var(--warn)}
+.close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;z-index:2}
+
+.drawer{position:fixed;z-index:70;top:0;right:0;height:100%;width:min(430px,100vw);background:var(--paper);transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.7rem}
+.drawer-body{flex:1;overflow:auto;padding:8px 24px}
+.line{display:grid;grid-template-columns:74px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.line img{width:74px;height:74px;border-radius:12px;object-fit:cover;background:var(--cream)}
+.line b{font-size:.92rem;display:block}
+.line small{color:var(--muted)}
+.line .q{display:flex;align-items:center;gap:6px;margin-top:6px}
+.line .q button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line)}
+.line .rm{font-size:.76rem;color:var(--muted);text-decoration:underline;margin-top:6px}
+.drawer-foot{padding:20px 24px;border-top:1px solid var(--line);display:grid;gap:10px}
+.totals{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem}
+.drawer-foot small{color:var(--muted);font-size:.78rem}
+.cart-empty{text-align:center;color:var(--muted);padding:60px 10px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--gold-light);padding:12px 20px;border-radius:999px;font-size:.88rem;opacity:0;transition:all .3s;z-index:95;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.mobile-menu{display:none}
+
+/* Ecwid-kassa */
+.checkout-view{position:fixed;inset:0;z-index:90;background:var(--cream);overflow:auto;display:none}
+.checkout-view.on{display:block}
+.checkout-head{position:sticky;top:0;z-index:2;background:rgba(251,246,234,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.checkout-head .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:12px}
+.checkout-head .secure{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--ok);font-weight:600}
+.checkout-body{padding:32px 0 80px}
+.checkout-loading{text-align:center;color:var(--muted);padding:80px 0}
+.spinner{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);margin:0 auto 14px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .cats{grid-template-columns:repeat(3,1fr);gap:26px 18px}
+  .search{width:200px}
+  .menu{gap:18px}
+}
+@media (max-width:880px){
+  .menu,.nav-right .search{display:none}
+  .burger{display:grid}
+  .hero-grid,.story-grid,.contact-grid,.modal-grid{grid-template-columns:1fr}
+  .hero{padding:44px 0 60px;text-align:center}
+  .hero p.lead{margin-left:auto;margin-right:auto}
+  .hero-ctas,.hero-stats{justify-content:center}
+  .hero-visual{min-height:0;padding:10px 0 70px}
+  .pc1{left:4px;bottom:0}.pc2{right:4px;top:auto;bottom:-6px;display:none}
+  .corner{width:110px}
+  .trust-grid{grid-template-columns:1fr 1fr}
+  .trust-item:nth-child(3){border-left:0}
+  .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px 12px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  section.block{padding:64px 0}
+  .pinfo{padding:28px 22px}
+  .mobile-menu.on{display:block;border-top:1px solid var(--line);padding:12px 24px 20px}
+  .mobile-menu a{display:block;padding:13px 0;font-weight:500;border-bottom:1px solid var(--line)}
+  .mobile-menu .search{display:flex;width:100%;margin-top:14px}
+  .values{grid-template-columns:1fr}
+  .story-visual{order:-1}
+  .card .info{padding:12px 12px 14px}
+  .card h3{font-size:.9rem}
+  .checkout-head .secure span{display:none}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .hero-frame{inset:10px}
+  .hero-stats{gap:24px}
+  .logo b{font-size:1.65rem}
+  .logo-clip{width:42px;height:42px}
+  .trust-item{padding:18px 12px;gap:10px}
+  .t-ico{width:38px;height:38px}
+  .contact-card{padding:24px 18px}
+  .nl-form{flex-direction:column}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Bloemhoek (goudlijn), hergebruikt als ornament -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flower-corner" viewBox="0 0 200 200">
+    <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+      <path d="M8 190 C 20 120, 40 70, 110 22"/>
+      <path d="M8 190 C 30 150, 60 120, 120 108" opacity=".7"/>
+      <path d="M40 112 c -14 -6 -22 -18 -20 -30 c 12 2 22 12 20 30z"/>
+      <path d="M62 82 c -4 -14 0 -28 10 -34 c 6 10 4 24 -10 34z"/>
+      <path d="M86 56 c 2 -12 12 -22 24 -22 c -2 12 -12 22 -24 22z"/>
+      <path d="M70 128 c 10 -10 24 -12 34 -6 c -10 10 -24 12 -34 6z"/>
+      <circle cx="118" cy="104" r="3"/><circle cx="130" cy="100" r="2"/><circle cx="116" cy="20" r="3"/><circle cx="126" cy="14" r="2"/>
+      <g transform="translate(34 160)">
+        <path d="M0 0 c -10 -14 -6 -30 6 -34 c 8 10 6 26 -6 34z"/>
+        <path d="M0 0 c 14 -10 30 -8 34 4 c -10 8 -26 8 -34 -4z"/>
+        <path d="M0 0 c 16 4 24 18 18 30 c -12 -2 -20 -16 -18 -30z"/>
+        <path d="M0 0 c -2 16 -16 26 -28 22 c 0 -12 14 -22 28 -22z"/>
+        <path d="M0 0 c -16 -2 -26 -14 -24 -26 c 12 0 22 12 24 26z"/>
+        <circle cx="0" cy="0" r="4"/>
+      </g>
+    </g>
+  </symbol>
+  <symbol id="leaf" viewBox="0 0 40 24"><path d="M20 22 C 14 16, 6 12, 2 12 C 8 8, 16 10, 20 22 C 24 10, 32 8, 38 12 C 34 12, 26 16, 20 22 Z M20 22 C 18 14, 18 8, 20 2 C 22 8, 22 14, 20 22Z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="topbar">✦ Zorgvuldig geselecteerd · Cadeaus vanaf €7,26 · Veilig afrekenen ✦</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Shahed al Sham — home"><span class="logo-clip"><img src="img/logo.webp" alt=""></span><b>Shahed al Sham</b></a>
+    <nav class="menu" aria-label="Hoofdmenu">
+      <a href="#winkel">Winkel</a>
+      <a href="#aanbiedingen">Aanbiedingen</a>
+      <a href="#over-ons">Over ons</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" class="js-search" placeholder="Zoek producten…" aria-label="Zoek producten"></label>
+      <button class="icon-btn js-open-cart" aria-label="Winkelwagen openen">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge" id="cartBadge" data-n="0">0</span>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#winkel">Winkel</a><a href="#aanbiedingen">Aanbiedingen</a><a href="#over-ons">Over ons</a><a href="#contact">Contact</a>
+    <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" class="js-search" placeholder="Zoek producten…" aria-label="Zoek producten"></label>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-frame" aria-hidden="true"></div>
+    <svg class="corner tl" viewBox="0 0 200 200" aria-hidden="true"><use href="#flower-corner"/></svg>
+    <svg class="corner br" viewBox="0 0 200 200" aria-hidden="true"><use href="#flower-corner"/></svg>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Gifts &amp; Living</span>
+        <span class="brand-script">Shahed al Sham</span>
+        <div class="divider" style="max-width:340px;margin:4px 0 14px" aria-hidden="true"><svg width="34" height="20"><use href="#leaf"/></svg></div>
+        <h1>Iets bijzonders voor <em>elk moment</em>.</h1>
+        <p class="lead">Eeuwige rozen, stijlvolle cadeaus, horloges, speelgoed en handige accessoires — met zorg gekozen en altijd voor een eerlijke prijs.</p>
+        <div class="hero-ctas">
+          <a href="#winkel" class="btn btn-gold">Shop de collectie <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#aanbiedingen" class="btn btn-ghost">Bekijk aanbiedingen</a>
+        </div>
+        <div class="hero-stats">
+          <div><b class="gold-text" id="statCount">41</b><span>producten</span></div>
+          <div><b class="gold-text">6</b><span>categorieën</span></div>
+          <div><b class="gold-text">€7,26</b><span>vanaf</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="coin"><img src="img/logo.webp" alt="Logo Shahed al Sham"></div>
+        <button class="pchip pc1" data-open="rode-rozen"><img src="https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/products/868058866/6286894778.jpg" alt=""><div><small>Populair cadeau</small><b>Eeuwige Rode Rozen</b><span class="p">€36,30</span></div></button>
+        <button class="pchip pc2" data-open="crystal"><img src="https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/products/867790538/6284743755.jpg" alt=""><div><small>Aanbieding −43%</small><b>Crystal Hair Removal</b><span class="p">€7,26<s>€12,70</s></span></div></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap trust-grid">
+      <div class="trust-item"><div class="t-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></div><div><b>Cadeauklaar</b><span>Mooi om te geven</span></div></div>
+      <div class="trust-item"><div class="t-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><b>Veilig betalen</b><span>Beveiligde kassa</span></div></div>
+      <div class="trust-item"><div class="t-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></div><div><b>14 dagen bedenktijd</b><span>Wettelijk herroepingsrecht</span></div></div>
+      <div class="trust-item"><div class="t-ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b>Persoonlijke service</b><span>Bel, mail of DM ons</span></div></div>
+    </div>
+  </div>
+
+  <section class="block" id="aanbiedingen">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Aanbiedingen &amp; favorieten</span>
+        <h2>Onze <span class="script">favorieten</span></h2>
+        <p>Nu tot 43% korting op geselecteerde producten.</p>
+        <div class="divider" aria-hidden="true"><svg width="30" height="18"><use href="#leaf"/></svg></div>
+      </div>
+      <div class="grid" id="featured"></div>
+    </div>
+  </section>
+
+  <section class="block" id="winkel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">De winkel</span>
+        <h2>Alle <span class="script">producten</span></h2>
+        <div class="divider" aria-hidden="true"><svg width="30" height="18"><use href="#leaf"/></svg></div>
+      </div>
+      <div class="shop-bar">
+        <div class="chips" id="chips" role="group" aria-label="Filter op categorie"></div>
+        <label class="sort">Sorteer
+          <select id="sort">
+            <option value="default">Aanbevolen</option>
+            <option value="sale">Aanbiedingen eerst</option>
+            <option value="price-asc">Prijs: laag → hoog</option>
+            <option value="price-desc">Prijs: hoog → laag</option>
+            <option value="name">Naam: A → Z</option>
+          </select>
+        </label>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="block story" id="over-ons">
+    <div class="wrap story-grid">
+      <div>
+        <span class="eyebrow">Over ons</span>
+        <span class="brand-script gold-text">Shahed al Sham</span>
+        <h2>Kwaliteit, stijl en een eerlijke prijs.</h2>
+        <p>Bij Shahed al Sham vind je een zorgvuldig gekozen assortiment voor elk moment. Van stijlvolle cadeaus en bloemen tot accessoires, speelgoed en handige producten voor dagelijks gebruik.</p>
+        <p>Wij combineren kwaliteit, stijl en betaalbare prijzen om van iedere aankoop iets bijzonders te maken — of je nu iemand wilt verrassen of jezelf wilt trakteren.</p>
+        <div class="values">
+          <div><b>Zorgvuldig gekozen</b><span>Elk product bewust geselecteerd.</span></div>
+          <div><b>Eerlijke prijzen</b><span>Mooie cadeaus vanaf €7,26.</span></div>
+          <div><b>Persoonlijk</b><span>Altijd een mens die je helpt.</span></div>
+        </div>
+      </div>
+      <div class="story-visual"><div class="coin"><img src="img/logo.webp" alt="" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Klantenservice</span>
+        <h2>We helpen je <span class="script">graag</span></h2>
+        <p>Vraag over een product, een bestelling of een cadeau-idee? Neem contact op via het kanaal dat jou het beste uitkomt.</p>
+        <div class="divider" aria-hidden="true"><svg width="30" height="18"><use href="#leaf"/></svg></div>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-card">
+            <h3>Contact</h3>
+            <p>We reageren zo snel mogelijk.</p>
+            <div class="contact-list">
+              <a href="mailto:shahedalsham46@gmail.com"><span class="ci"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><div><small>E-mail</small>shahedalsham46@gmail.com</div></a>
+              <a href="tel:+3197008351795"><span class="ci"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Telefoon</small>+3197008351795</div></a>
+              <a href="https://www.instagram.com/shahed_alsham46" target="_blank" rel="noopener"><span class="ci"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><div><small>Instagram</small>shahed_alsham46</div></a>
+              <a href="https://www.tiktok.com/@shahed_alsham3" target="_blank" rel="noopener"><span class="ci"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.3 1.7 3.8 4 4v3.2a7.6 7.6 0 0 1-4-1.2V15a6 6 0 1 1-6-6h.5v3.3A2.8 2.8 0 1 0 13 15V3z"/></svg></span><div><small>TikTok</small>shahed_alsham3</div></a>
+              <a href="https://www.facebook.com/share/1JErkxA64y/" target="_blank" rel="noopener"><span class="ci"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></span><div><small>Facebook</small>Shahed Alsham</div></a>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="card-img"><img src="img/visitekaartje.webp" alt="Visitekaartje van Shahed al Sham met contactgegevens" loading="lazy"></div>
+          <div class="contact-card newsletter">
+            <h3>Blijf op de hoogte</h3>
+            <p>Ontvang als eerste nieuwe producten, aanbiedingen en cadeau-inspiratie.</p>
+            <form class="nl-form" id="nlForm">
+              <input type="email" required placeholder="Je e-mailadres" aria-label="E-mailadres">
+              <button class="btn btn-dark" type="submit">Aanmelden</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-clip"><img src="img/logo.webp" alt=""></span><b>Shahed al Sham</b></a>
+        <p style="margin-top:16px;max-width:26em">Een zorgvuldig gekozen assortiment voor elk moment — kwaliteit, stijl en betaalbare prijzen.</p>
+        <div class="socials">
+          <a href="https://www.facebook.com/share/1JErkxA64y/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
+          <a href="https://www.instagram.com/shahed_alsham46" target="_blank" rel="noopener" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a href="https://www.tiktok.com/@shahed_alsham3" target="_blank" rel="noopener" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.3 1.7 3.8 4 4v3.2a7.6 7.6 0 0 1-4-1.2V15a6 6 0 1 1-6-6h.5v3.3A2.8 2.8 0 1 0 13 15V3z"/></svg></a>
+          <a href="mailto:shahedalsham46@gmail.com" aria-label="E-mail"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Winkel</h4><ul id="footCats"></ul></div>
+      <div><h4>Service</h4><ul><li><a href="#contact">Contact</a></li><li><a href="tel:+3197008351795">+3197008351795</a></li><li><a href="mailto:shahedalsham46@gmail.com">E-mail ons</a></li></ul></div>
+      <div><h4>Shahed al Sham</h4><ul><li><a href="#over-ons">Over ons</a></li><li><a href="#aanbiedingen">Aanbiedingen</a></li><li><a href="https://shahedalsham.com">shahedalsham.com</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr"></span> Shahed al Sham · shahedalsham.com</span><span>Prijzen incl. btw</span></div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <button class="close js-close" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="modal-grid">
+    <div class="gallery"><div class="main-img"><img id="mImg" alt=""></div><div class="thumbs" id="mThumbs"></div></div>
+    <div class="pinfo">
+      <span class="eyebrow" id="mCat"></span>
+      <h2 id="mTitle"></h2>
+      <div class="price" id="mPrice"></div>
+      <p class="desc" id="mDesc"></p>
+      <div id="mVariantLabel" class="variant-label"></div>
+      <div class="stock" id="mStock"></div>
+      <div class="qty-row">
+        <div class="qty"><button id="qMinus" aria-label="Minder">−</button><output id="qVal">1</output><button id="qPlus" aria-label="Meer">+</button></div>
+        <button class="btn btn-gold" id="mAdd">In winkelwagen</button>
+      </div>
+      <div class="perks">
+        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Veilig afrekenen via onze beveiligde kassa</div>
+        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>14 dagen wettelijk herroepingsrecht</div>
+        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Vragen? <a href="#contact" class="js-close" style="text-decoration:underline">Neem contact op</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Winkelwagen">
+  <div class="drawer-head"><h3>Winkelwagen</h3><button class="icon-btn js-close" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot">
+    <div class="totals"><span>Subtotaal</span><span id="cartTotal">€0,00</span></div>
+    <button class="btn btn-gold" id="checkout">Veilig afrekenen <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <small>Prijzen incl. btw. Verzendkosten zie je bij het afrekenen.</small>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Afrekenen via Ecwid (winkel 140275781) -->
+<div class="checkout-view" id="checkoutView" role="dialog" aria-modal="true" aria-label="Afrekenen">
+  <div class="checkout-head">
+    <div class="wrap">
+      <button class="btn btn-ghost" id="backToShop" style="height:42px;padding:0 18px">← Verder winkelen</button>
+      <a href="#top" class="logo" id="checkoutLogo"><span class="logo-clip"><img src="img/logo.webp" alt=""></span></a>
+      <span class="secure"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Veilig afrekenen</span></span>
+    </div>
+  </div>
+  <div class="wrap checkout-body">
+    <div class="checkout-loading" id="checkoutLoading"><div class="spinner"></div>Je winkelwagen wordt klaargezet…</div>
+    <div id="my-store-140275781"></div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  window.ec = window.ec || {}; ec.config = ec.config || {};
+  ec.config.storefrontUrls = ec.config.storefrontUrls || {}; ec.config.storefrontUrls.cleanUrls = false;
+  ec.storefront = ec.storefront || {}; ec.storefront.show_breadcrumbs = false;
+</script>
+<script data-cfasync="false" type="text/javascript" src="https://app.ecwid.com/script.js?140275781&data_platform=code" charset="utf-8"></script>
+<script type="text/javascript">
+  if (window.xProductBrowser) xProductBrowser("categoriesPerRow=3","views=grid(20,3) list(60) table(60)","categoryView=grid","searchView=list","id=my-store-140275781");
+</script>
+
+<script>
+const IMG=(p,f)=>`https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/products/${p}/${f}.jpg`;
+const CATS={
+  watches:{name:"Horloges & Accessoires",img:"https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/categories/208930003/6383434227.jpg"},
+  gifts:{name:"Cadeaus & Gadgets",img:"https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/categories/208930004/6383432224.jpg"},
+  flowers:{name:"Bloemen",img:"https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/categories/208930005/6383462523.jpg"},
+  toys:{name:"Speelgoed",img:"https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/categories/208930006/6383462557.jpg"},
+  beauty:{name:"Beauty & Verzorging",img:"https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/categories/208930007/6383462585.jpg"},
+  frames:{name:"Fotolijsten",img:"https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/categories/208930008/6383466370.jpg"}
+};
+const P=[
+  {id:"crystal",name:"Crystal Hair Removal",cat:"beauty",price:7.26,was:12.70,v:[["867790538","6284743755"]],d:"Herbruikbare kristallen ontharingstool voor een gladde huid — zonder batterijen, zonder gedoe. Compact en makkelijk mee te nemen."},
+  {id:"reaction",name:"Reaction Challenge",cat:"toys",price:45.98,was:66.55,v:[["868064290","6284842327"]],d:"Snel, spannend spel dat reactievermogen en concentratie test. Ideaal voor de hele familie en op feestjes."},
+  {id:"keuken",name:"Speelkeuken in Koffer",cat:"toys",price:24.20,v:[["868058792","6286856103"]],d:"Complete speelkeuken die handig opbergt in een koffer. Stimuleert fantasierijk rollenspel en is overal mee naartoe te nemen."},
+  {id:"gereedschap",name:"Kinder Gereedschapsset in Koffer",cat:"toys",price:24.20,v:[["868058804","6286867614"]],d:"Speelgereedschap voor kleine klussers, overzichtelijk opgeborgen in een stevige koffer."},
+  {id:"rc-cam",name:"RC Off-Road Auto met Camera",cat:"toys",price:38.72,v:[["868061071","6286867716"]],d:"Robuuste op afstand bestuurbare off-road auto met ingebouwde camera — avontuur vanuit het perspectief van de auto."},
+  {id:"blaster",name:"Automatische Soft Bullet Blaster",cat:"toys",price:48.40,v:[["868061076","6286875432"]],d:"Automatische blaster met zachte pijltjes voor actievol en veilig speelplezier, binnen en buiten."},
+  {id:"werkbank",name:"Deluxe Gereedschapsset in Trolley – Complete Werkbank",cat:"toys",price:24.20,v:[["868058818","6286880133"]],d:"Uitgebreide speelwerkbank in een trolley met wieltjes. Alles bij elkaar en makkelijk te verplaatsen."},
+  {id:"stunt",name:"RC Stuntauto",cat:"toys",price:30.25,v:[["868061089","6286885866"]],d:"Wendbare stuntauto op afstandsbediening die draait, kantelt en flipt. Gegarandeerd spektakel."},
+  {id:"haarstyling",name:"3-in-1 Haarstyling Set",cat:"beauty",price:133.10,soldout:true,v:[["868061093","6286889541"]],d:"Veelzijdige stylingset om te stylen, krullen en glad te maken — drie functies in één."},
+  {id:"echte-rozen",name:"Eeuwige Echte Rozen",cat:"flowers",price:36.30,v:[["868061097","6286889583"]],d:"Echte rozen, speciaal geconserveerd zodat ze lang mooi blijven. Een liefdevol cadeau dat blijft."},
+  {id:"rode-rozen",name:"Eeuwige Rode Rozen",cat:"flowers",price:36.30,v:[["868058866","6286894778"]],d:"Klassieke rode eeuwige rozen — het tijdloze symbool van liefde, prachtig gepresenteerd."},
+  {id:"roze-rozen",name:"Eeuwige Roze Rozen",cat:"flowers",price:36.30,v:[["868061140","6286897628"]],d:"Zachtroze eeuwige rozen voor een romantisch en elegant gebaar."},
+  {id:"roos-doos",name:"Luxe Roos Geschenkdoos",cat:"flowers",price:18.15,v:[["868058991","6286967415"]],d:"Luxe geschenkdoos met roos — direct klaar om te geven, voor elke gelegenheid."},
+  {id:"echte-eeuwig",name:"Echte Eeuwige Rozen",cat:"flowers",price:26.62,v:[["868080800","6286962484"]],d:"Geconserveerde echte rozen die hun schoonheid lang behouden, zonder water of verzorging."},
+  {id:"aansteker",name:"Elektrische Aansteker",cat:"gifts",price:7.26,v:[["874867469","6370496154"]],d:"Oplaadbare elektrische aansteker — windbestendig, zonder gas en praktisch in gebruik."},
+  {id:"led-lijst",name:"Luxe LED Fotolijst 360° Draaibaar",cat:"frames",price:36.30,v:[["874867488","6370531501"]],d:"Draaibare fotolijst met LED-verlichting die jouw mooiste herinneringen in de schijnwerpers zet."},
+  {id:"telhouder",name:"Auto Telefoonhouder",cat:"gifts",price:7.26,v:[["875560414","6377999989"]],d:"Stevige telefoonhouder voor in de auto, zodat je navigatie altijd goed in zicht is."},
+  {id:"oordopjes",name:"Draadloze Oordopjes",cat:"gifts",price:12.10,v:[["875562871","6378009013"],["875562888","6378009179"],["875557929","6378019593"],["875560438","6378026260"],["875562897","6378025388"],["875560443","6378026481"],["875562902","6378031547"],["875560449","6378032338"]],d:"Draadloze oordopjes met handige oplaadcase. Verkrijgbaar in meerdere modellen en kleuren."},
+  {id:"drinkfles",name:"Kinderdrinkfles",cat:"gifts",price:15.73,v:[["875562913","6378032438"],["875829210","6378040799"],["875859526","6380047774"],["875858540","6380047832"],["875858543","6380048905"]],d:"Vrolijke drinkfles voor kinderen — handig voor school, sport en onderweg. Kies je favoriete ontwerp."},
+  {id:"fotolijst",name:"Fotolijst",cat:"frames",price:24.20,v:[["875859540","6380048658"],["875858549","6380061832"]],d:"Stijlvolle fotolijst voor je dierbaarste momenten. Verkrijgbaar in meerdere uitvoeringen."},
+  {id:"horloge",name:"Horloge",cat:"watches",price:9.68,v:[["875858551","6380061946"],["875857042","6380061481"],["875858553","6380072681"],["875859548","6380074157"],["875859550","6380080599"],["875857070","6380075475"],["875858572","6380084586"],["875858573","6380087393"]],d:"Stijlvol horloge voor dagelijks gebruik of als cadeau. Kies uit verschillende modellen."},
+  {id:"zonnebril",name:"Zonnebril met Bluetooth",cat:"watches",price:12.10,v:[["875859564","6380110769"]],d:"Zonnebril met ingebouwde Bluetooth-audio: luister muziek of bel handsfree, met stijl."}
+];
+P.forEach((p,i)=>{p.order=i;p.imgs=p.v.map(x=>IMG(x[0],x[1]));});
+const byId=id=>P.find(p=>p.id===id);
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const eur=n=>"€"+n.toFixed(2).replace(".",",");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const skuCount=c=>P.filter(p=>!c||p.cat===c).reduce((a,p)=>a+p.v.length,0);
+
+let state={cat:"",q:"",sort:"default"};
+
+function priceHTML(p,big){
+  return p.was?`<span class="now sale">${eur(p.price)}</span><s>${eur(p.was)}</s>${big?`<span class="save">Je bespaart ${eur(p.was-p.price)}</span>`:""}`:`<span class="now">${eur(p.price)}</span>`;
+}
+function cardHTML(p){
+  const tag=p.soldout?'<span class="tag out">Uitverkocht</span>':p.was?`<span class="tag sale">−${Math.round((1-p.price/p.was)*100)}%</span>`:p.v.length>1?`<span class="tag">${p.v.length} modellen</span>`:"";
+  const alt=p.imgs[1]?`<img class="alt" src="${p.imgs[1]}" alt="" loading="lazy">`:"";
+  const sw=p.v.length>1?`<div class="swatches">${p.imgs.slice(0,5).map(u=>`<i style="background-image:url('${u}')"></i>`).join("")}${p.v.length>5?`<em>+${p.v.length-5}</em>`:""}</div>`:"";
+  const label=p.soldout?"Uitverkocht":p.v.length>1?"Kies je model":"In winkelwagen";
+  return `<article class="card" data-id="${p.id}" tabindex="0" aria-label="${esc(p.name)}">
+    <div class="media"><img class="main" src="${p.imgs[0]}" alt="${esc(p.name)}" loading="lazy">${alt}${tag}</div>
+    <div class="info"><div class="catname">${CATS[p.cat].name}</div><h3>${esc(p.name)}</h3><div class="price">${priceHTML(p)}</div>${sw}
+    <div class="add"><button data-quick="${p.id}" ${p.soldout?"disabled":""}>${label}</button></div></div>
+  </article>`;
+}
+
+function renderCats(){
+  $("#chips").innerHTML=`<button class="chip" data-chip="" aria-pressed="true">Alles<small>${skuCount()}</small></button>`+Object.entries(CATS).map(([k,c])=>`<button class="chip" data-chip="${k}" aria-pressed="false">${c.name}<small>${skuCount(k)}</small></button>`).join("");
+  $("#footCats").innerHTML=Object.entries(CATS).map(([k,c])=>`<li><a href="#winkel" data-cat="${k}">${c.name}</a></li>`).join("");
+  $("#statCount").textContent=skuCount();
+}
+function renderFeatured(){
+  $("#featured").innerHTML=["crystal","reaction","rode-rozen","led-lijst"].map(id=>cardHTML(byId(id))).join("");
+}
+function renderGrid(){
+  const q=state.q.trim().toLowerCase();
+  let list=P.filter(p=>(!state.cat||p.cat===state.cat)&&(!q||(p.name+" "+CATS[p.cat].name+" "+p.d).toLowerCase().includes(q)));
+  const s=state.sort;
+  list.sort((a,b)=>s==="price-asc"?a.price-b.price:s==="price-desc"?b.price-a.price:s==="name"?a.name.localeCompare(b.name,"nl"):s==="sale"?(!!b.was-!!a.was)||a.order-b.order:a.order-b.order);
+  list.sort((a,b)=>!!a.soldout-!!b.soldout);
+  $("#grid").innerHTML=list.length?list.map(cardHTML).join(""):`<div class="empty">Geen producten gevonden voor “${esc(state.q)}”.</div>`;
+  const n=list.reduce((a,p)=>a+p.v.length,0);
+  $("#resultCount").textContent=`${n} ${n===1?"artikel":"artikelen"}${state.cat?" in "+CATS[state.cat].name:""}${q?` voor “${state.q}”`:""}`;
+  $$("#chips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.chip===state.cat));
+}
+function setCat(c){state.cat=c;renderGrid();document.getElementById("winkel").scrollIntoView();}
+
+/* Productvenster */
+let cur=null,curV=0,qty=1;
+function openProduct(id){
+  cur=byId(id);curV=0;qty=1;
+  $("#mCat").textContent=CATS[cur.cat].name;
+  $("#mTitle").textContent=cur.name;
+  $("#mPrice").innerHTML=priceHTML(cur,true);
+  $("#mDesc").textContent=cur.d;
+  $("#mStock").textContent=cur.soldout?"Tijdelijk uitverkocht":"Op voorraad";
+  $("#mStock").className="stock"+(cur.soldout?" out":"");
+  $("#mAdd").disabled=!!cur.soldout;
+  $("#mAdd").textContent=cur.soldout?"Uitverkocht":"In winkelwagen — "+eur(cur.price);
+  $("#mThumbs").innerHTML=cur.imgs.length>1?cur.imgs.map((u,i)=>`<button data-v="${i}" aria-label="Model ${i+1}" aria-pressed="${i===0}"><img src="${u}" alt=""></button>`).join(""):"";
+  setVariant(0);$("#qVal").textContent=1;
+  open("#modal");$("#modal").scrollTop=0;
+}
+function setVariant(i){
+  curV=i;$("#mImg").src=cur.imgs[i];$("#mImg").alt=cur.name;
+  $("#mVariantLabel").textContent=cur.imgs.length>1?`Kies je model — model ${i+1} van ${cur.imgs.length}`:"";
+  $$("#mThumbs button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===i));
+}
+function updAdd(){$("#qVal").textContent=qty;$("#mAdd").textContent="In winkelwagen — "+eur(cur.price*qty);}
+
+/* Winkelwagen */
+let cart=JSON.parse(localStorage.getItem("sa_cart")||"[]");
+const save=()=>localStorage.setItem("sa_cart",JSON.stringify(cart));
+function addToCart(id,v,n,silent){
+  const key=id+":"+v,line=cart.find(l=>l.key===key);
+  line?line.qty+=n:cart.push({key,id,v,qty:n});
+  save();renderCart();if(!silent)toast(`✓ ${byId(id).name} toegevoegd`);
+}
+function renderCart(){
+  const count=cart.reduce((a,l)=>a+l.qty,0);
+  $("#cartBadge").textContent=count;$("#cartBadge").dataset.n=count;
+  let total=0;
+  $("#cartBody").innerHTML=cart.length?cart.map(l=>{const p=byId(l.id);total+=p.price*l.qty;
+    return `<div class="line"><img src="${p.imgs[l.v]}" alt=""><div><b>${esc(p.name)}</b>${p.v.length>1?`<small>Model ${l.v+1}</small>`:""}
+    <div class="q"><button data-dec="${l.key}" aria-label="Minder">−</button><span>${l.qty}</span><button data-inc="${l.key}" aria-label="Meer">+</button></div>
+    <button class="rm" data-rm="${l.key}">Verwijderen</button></div><b>${eur(p.price*l.qty)}</b></div>`;}).join("")
+    :`<div class="cart-empty"><p style="font-family:var(--script);font-size:2.4rem;color:var(--gold-deep);margin-bottom:6px">Nog leeg…</p><p>Ontdek onze collectie en vind iets moois.</p><a href="#winkel" class="btn btn-gold js-close" style="margin-top:22px">Start met shoppen</a></div>`;
+  $("#cartTotal").textContent=eur(total);
+  $("#cartFoot").style.display=cart.length?"grid":"none";
+}
+
+/* Ecwid-koppeling: bij afrekenen gaat de winkelwagen naar de Ecwid-kassa */
+const SITE_TITLE="Shahed al Sham — Cadeaus, eeuwige rozen, speelgoed & accessoires";
+const ECWID_ID={};P.forEach(p=>p.v.forEach((x,i)=>ECWID_ID[x[0]]={p,i}));
+let ecLoaded=false;const ecQueue=[];
+function ecReady(cb){ecLoaded?cb():ecQueue.push(cb);}
+if(window.Ecwid&&Ecwid.OnAPILoaded){
+  Ecwid.OnAPILoaded.add(()=>{ecLoaded=true;ecQueue.splice(0).forEach(f=>f());});
+  Ecwid.OnOrderPlaced&&Ecwid.OnOrderPlaced.add(()=>{cart=[];save();renderCart();});
+  Ecwid.OnPageLoaded.add(page=>{
+    if($("#checkoutView").classList.contains("on")){$("#checkoutLoading").style.display="none";return;}
+    if(location.hash.startsWith("#!/")&&page.type!=="CATEGORY")showCheckout(false);
+  });
+}
+function showCheckout(loading=true){
+  closeAll();
+  $("#checkoutLoading").style.display=loading?"block":"none";
+  $("#checkoutView").classList.add("on");document.body.style.overflow="hidden";
+  $("#checkoutView").scrollTop=0;
+}
+function hideCheckout(){
+  $("#checkoutView").classList.remove("on");document.body.style.overflow="";
+  if(ecLoaded)Ecwid.Cart.get(c=>{
+    cart=(c.items||[]).filter(it=>ECWID_ID[it.product.id]).map(it=>{const m=ECWID_ID[it.product.id];return{key:m.p.id+":"+m.i,id:m.p.id,v:m.i,qty:it.quantity};});
+    save();renderCart();
+  });
+  history.replaceState(null,"",location.pathname+"#winkel");
+  document.title=SITE_TITLE;
+}
+function checkout(){
+  if(!(window.Ecwid&&Ecwid.OnAPILoaded))return checkoutByMail();
+  showCheckout(true);
+  const fallback=setTimeout(()=>{if(!ecLoaded){hideCheckout();toast("Afrekenen is even niet bereikbaar — je bestelling gaat per e-mail.");checkoutByMail();}},12000);
+  ecReady(()=>{
+    clearTimeout(fallback);
+    const lines=cart.slice(),failed=[];
+    Ecwid.Cart.clear(()=>{
+      (function next(){
+        const l=lines.shift();
+        if(!l){Ecwid.openPage("cart");if(failed.length)toast("Niet beschikbaar: "+failed.join(", "));return;}
+        const p=byId(l.id);
+        Ecwid.Cart.addProduct({id:Number(p.v[l.v][0]),quantity:l.qty,callback:ok=>{if(!ok)failed.push(p.name);next();}});
+      })();
+    });
+  });
+}
+function checkoutByMail(){
+  let total=0;
+  const lines=cart.map(l=>{const p=byId(l.id);total+=p.price*l.qty;return `- ${l.qty}x ${p.name}${p.v.length>1?` (model ${l.v+1})`:""} — ${eur(p.price*l.qty)}`;});
+  const body=`Hallo Shahed al Sham,\n\nIk wil graag de volgende producten bestellen:\n\n${lines.join("\n")}\n\nSubtotaal: ${eur(total)}\n\nNaam:\nAdres:\nTelefoon:\n`;
+  location.href=`mailto:shahedalsham46@gmail.com?subject=${encodeURIComponent("Bestelling via shahedalsham.com")}&body=${encodeURIComponent(body)}`;
+}
+
+/* UI */
+function open(sel){$("#overlay").classList.add("on");$(sel).classList.add("on");document.body.style.overflow="hidden";}
+function closeAll(){["#overlay","#modal","#drawer"].forEach(s=>$(s).classList.remove("on"));document.body.style.overflow="";}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2400);}
+
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const quick=t.closest("[data-quick]");
+  if(quick){e.stopPropagation();const p=byId(quick.dataset.quick);
+    if(p.v.length>1){openProduct(p.id);return;}
+    addToCart(p.id,0,1);
+    quick.classList.add("done");const old=quick.innerHTML;quick.innerHTML="✓ Toegevoegd";setTimeout(()=>{quick.classList.remove("done");quick.innerHTML=old;},1500);
+    return;}
+  const op=t.closest("[data-open]");if(op){openProduct(op.dataset.open);return;}
+  const card=t.closest(".card");if(card){openProduct(card.dataset.id);return;}
+  const cat=t.closest("[data-cat]");if(cat){e.preventDefault();setCat(cat.dataset.cat);return;}
+  const chip=t.closest("[data-chip]");if(chip){state.cat=chip.dataset.chip;renderGrid();return;}
+  const th=t.closest("[data-v]");if(th){setVariant(+th.dataset.v);return;}
+  const inc=t.closest("[data-inc]"),dec=t.closest("[data-dec]"),rm=t.closest("[data-rm]");
+  if(inc||dec||rm){const key=(inc||dec||rm).dataset[inc?"inc":dec?"dec":"rm"];const l=cart.find(x=>x.key===key);
+    if(inc)l.qty++;else if(dec&&l.qty>1)l.qty--;else cart=cart.filter(x=>x.key!==key);save();renderCart();return;}
+  if(t.closest(".js-close")||t===$("#overlay"))closeAll();
+  if(t.closest(".js-open-cart")){renderCart();open("#drawer");}
+  if(t.closest(".mobile-menu a")){$("#mobileMenu").classList.remove("on");$("#burger").setAttribute("aria-expanded","false");}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeAll();
+  if(e.key==="Enter"&&e.target.classList.contains("card"))openProduct(e.target.dataset.id);
+});
+$("#qMinus").onclick=()=>{qty=Math.max(1,qty-1);updAdd();};
+$("#qPlus").onclick=()=>{qty=Math.min(99,qty+1);updAdd();};
+$("#mAdd").onclick=()=>{addToCart(cur.id,curV,qty,true);closeAll();renderCart();open("#drawer");};
+$("#checkout").onclick=checkout;
+$("#backToShop").onclick=hideCheckout;
+$("#checkoutLogo").onclick=e=>{e.preventDefault();hideCheckout();window.scrollTo(0,0);};
+$("#sort").onchange=e=>{state.sort=e.target.value;renderGrid();};
+$$(".js-search").forEach(inp=>inp.addEventListener("input",e=>{state.q=e.target.value;$$(".js-search").forEach(o=>{if(o!==e.target)o.value=e.target.value});renderGrid();}));
+$$(".js-search").forEach(inp=>inp.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("winkel").scrollIntoView();}));
+$("#burger").onclick=()=>{const on=$("#mobileMenu").classList.toggle("on");$("#burger").setAttribute("aria-expanded",on);};
+$("#nlForm").onsubmit=e=>{e.preventDefault();e.target.reset();toast("Bedankt! Je bent aangemeld.");};
+$("#yr").textContent=new Date().getFullYear();
+
+renderCats();renderFeatured();renderGrid();renderCart();
+</script>
+</body>
+</html>
