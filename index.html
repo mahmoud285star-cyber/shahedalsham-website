@@ -35,6 +35,18 @@
 #splash.hide{opacity:0;pointer-events:none}
 #splash img{width:180px;height:auto;animation:splashpulse 1.6s ease-in-out infinite}
 @keyframes splashpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#a2hs{position:fixed;left:12px;right:12px;bottom:12px;z-index:9000;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:13px 15px;display:none;gap:12px;align-items:center}
+#a2hs.show{display:flex;animation:a2hsup .35s ease}
+@keyframes a2hsup{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+#a2hs .ic{width:46px;height:46px;border-radius:11px;flex:0 0 auto}
+#a2hs .tx{flex:1;min-width:0}
+#a2hs .tx b{font-family:var(--serif);font-size:1.05rem;display:block}
+#a2hs .tx span{display:block;font-size:.82rem;color:var(--muted);line-height:1.35}
+#a2hs .btns{display:flex;gap:8px;flex:0 0 auto}
+#a2hs button{padding:9px 15px;border-radius:11px;font-weight:600;font-size:.86rem}
+#a2hs .go{background:var(--gold-grad);color:#3a2a06}
+#a2hs .later{background:var(--cream-2);color:var(--muted)}
+@media(max-width:540px){#a2hs{flex-wrap:wrap}#a2hs .btns{width:100%}#a2hs .go,#a2hs .later{flex:1}}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{overflow-x:hidden;font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -343,6 +355,12 @@ footer li a:hover{color:var(--gold-light)}
 
 <div id="splash"><img src="img/logo.webp" alt="Shahed al Sham"></div>
 
+<div id="a2hs" role="dialog" aria-label="App installeren">
+  <img class="ic" src="img/icon-192.png" alt="">
+  <div class="tx"><b>Installeer de app</b><span id="a2hsSub">Zet Shahed al Sham op je beginscherm voor snelle toegang.</span></div>
+  <div class="btns"><button class="go" id="a2hsGo">Installeren</button><button class="later" id="a2hsLater">Later</button></div>
+</div>
+
 <!-- Bloemhoek (goudlijn), hergebruikt als ornament -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="flower-corner" viewBox="0 0 200 200">
@@ -390,7 +408,7 @@ footer li a:hover{color:var(--gold-light)}
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#winkel">Winkel</a><a href="#aanbiedingen">Aanbiedingen</a><a href="#over-ons">Over ons</a><a href="#contact">Contact</a>
+    <a href="#winkel">Winkel</a><a href="#aanbiedingen">Aanbiedingen</a><a href="#over-ons">Over ons</a><a href="#contact">Contact</a><a href="#" id="menuInstall">📲 App installeren</a>
     <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" class="js-search" placeholder="Zoek producten…" aria-label="Zoek producten"></label>
   </div>
 </header>
@@ -832,6 +850,25 @@ renderCats();renderFeatured();renderGrid();renderCart();
 
 /* Splashscreen verbergen */
 (function(){var s=document.getElementById('splash');if(!s)return;var done=false;function hide(){if(done)return;done=true;s.classList.add('hide');setTimeout(function(){if(s&&s.parentNode)s.parentNode.removeChild(s);},600);}setTimeout(hide,1300);window.addEventListener('load',function(){setTimeout(hide,900);});})();
+
+/* App installeren (Add to Home Screen) */
+(function(){
+  var dp=null, banner=document.getElementById('a2hs');
+  if(!banner) return;
+  var sub=document.getElementById('a2hsSub'), go=document.getElementById('a2hsGo'), later=document.getElementById('a2hsLater'), menuInstall=document.getElementById('menuInstall');
+  var isStandalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  function snoozed(){var t=localStorage.getItem('a2hs_snooze');return t && (Date.now()-(+t) < 7*24*3600*1000);}
+  function showBanner(){ if(isIOS){ sub.textContent='Tik op het deel-icoon onderin en kies "Zet op beginscherm".'; go.style.display='none'; } banner.classList.add('show'); }
+  function hideBanner(){ banner.classList.remove('show'); }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); dp=e; if(!isStandalone && !snoozed()) showBanner(); });
+  window.addEventListener('appinstalled',function(){ hideBanner(); dp=null; });
+  function doInstall(){ if(dp){ dp.prompt(); dp.userChoice.then(function(){ dp=null; hideBanner(); }); } else { showBanner(); } }
+  if(go) go.addEventListener('click',doInstall);
+  if(later) later.addEventListener('click',function(){ localStorage.setItem('a2hs_snooze',Date.now()); hideBanner(); });
+  if(menuInstall) menuInstall.addEventListener('click',function(e){ e.preventDefault(); showBanner(); if(dp) doInstall(); });
+  if(!isStandalone && isIOS && !snoozed()) setTimeout(showBanner,2500);
+})();
 </script>
 </body>
 </html>
