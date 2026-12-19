@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#C9962B">
 <link rel="canonical" href="https://shahedalsham.com/">
 <link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Shahed al Sham">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:title" content="Shahed al Sham">
 <meta property="og:description" content="Cadeaus, eeuwige rozen, speelgoed & accessoires — kwaliteit, stijl en betaalbare prijzen.">
 <meta property="og:url" content="https://shahedalsham.com/">
@@ -25,6 +31,10 @@
   --script:"Great Vibes",cursive; --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+#splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#FBF6EA;transition:opacity .5s ease}
+#splash.hide{opacity:0;pointer-events:none}
+#splash img{width:180px;height:auto;animation:splashpulse 1.6s ease-in-out infinite}
+@keyframes splashpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{overflow-x:hidden;font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -330,6 +340,8 @@ footer li a:hover{color:var(--gold-light)}
 </style>
 </head>
 <body>
+
+<div id="splash"><img src="img/logo.webp" alt="Shahed al Sham"></div>
 
 <!-- Bloemhoek (goudlijn), hergebruikt als ornament -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -817,6 +829,9 @@ $("#nlForm").onsubmit=e=>{e.preventDefault();e.target.reset();toast("Bedankt! Je
 $("#yr").textContent=new Date().getFullYear();
 
 renderCats();renderFeatured();renderGrid();renderCart();
+
+/* Splashscreen verbergen */
+(function(){var s=document.getElementById('splash');if(!s)return;var done=false;function hide(){if(done)return;done=true;s.classList.add('hide');setTimeout(function(){if(s&&s.parentNode)s.parentNode.removeChild(s);},600);}setTimeout(hide,1300);window.addEventListener('load',function(){setTimeout(hide,900);});})();
 </script>
 </body>
 </html>
