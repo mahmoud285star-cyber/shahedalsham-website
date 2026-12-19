@@ -58,7 +58,14 @@
 .da-card p{color:var(--muted);margin:.3em 0}
 .da-btn{margin-top:12px;padding:12px 22px;border-radius:12px;background:var(--gold-grad);color:#3a2a06;font-weight:600}
 .da-note{font-size:.85rem;margin-top:10px}
-@media(max-width:700px){.da-grid{grid-template-columns:1fr}}
+.da-tap{text-align:center;cursor:pointer;border:1px solid var(--line);transition:transform .15s ease,box-shadow .2s ease}
+.da-tap:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(80,55,10,.14)}
+.da-ico.big{width:88px;height:88px;margin:4px auto 14px;border-radius:24px}
+.da-ico.big svg{width:42px;height:42px}
+.da-hint{font-size:.9rem;color:var(--muted);margin-top:8px}
+.da-hint.show{color:var(--gold-deep);font-weight:600}
+@media(max-width:700px){.da-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:380px){.da-grid{grid-template-columns:1fr}}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{overflow-x:hidden;font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -561,22 +568,16 @@ footer li a:hover{color:var(--gold-light)}
       <h2>Download de app</h2>
       <p class="da-intro">Zet Shahed al Sham op je beginscherm — snel, handig en met je logo, net als een echte app. Kies je toestel:</p>
       <div class="da-grid">
-        <div class="da-card">
-          <div class="da-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 1.43c0 1.14-.42 2.2-1.12 3-.76.88-2 1.56-3.04 1.48-.14-1.1.44-2.24 1.1-2.98.76-.86 2.08-1.5 3.06-1.5zM20.5 17.1c-.56 1.3-.83 1.88-1.56 3.02-1.02 1.6-2.46 3.6-4.24 3.62-1.58.02-1.98-1.02-4.12-1-2.14.02-2.58 1.02-4.16 1-1.78-.02-3.14-1.82-4.16-3.42-2.85-4.44-3.19-9.8-1.41-12.64 1-1.42 2.58-2.32 4.06-2.32 1.5 0 2.44 1.02 3.68 1.02 1.2 0 1.93-1.02 3.68-1.02 1.32 0 2.72.72 3.72 1.96-3.27 1.8-2.74 6.46.18 7.26z"/></svg></div>
-          <h3>iPhone / iPad</h3>
-          <ol>
-            <li>Open deze site in <b>Safari</b>.</li>
-            <li>Tik onderaan op het <b>deel-icoon</b> (vierkantje met pijl omhoog).</li>
-            <li>Kies <b>Zet op beginscherm</b>.</li>
-          </ol>
-        </div>
-        <div class="da-card">
-          <div class="da-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 6v8m0 0 3-3m-3 3-3-3"/></svg></div>
+        <button class="da-card da-tap" id="iosCard" type="button">
+          <div class="da-ico big"><svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 1.43c0 1.14-.42 2.2-1.12 3-.76.88-2 1.56-3.04 1.48-.14-1.1.44-2.24 1.1-2.98.76-.86 2.08-1.5 3.06-1.5zM20.5 17.1c-.56 1.3-.83 1.88-1.56 3.02-1.02 1.6-2.46 3.6-4.24 3.62-1.58.02-1.98-1.02-4.12-1-2.14.02-2.58 1.02-4.16 1-1.78-.02-3.14-1.82-4.16-3.42-2.85-4.44-3.19-9.8-1.41-12.64 1-1.42 2.58-2.32 4.06-2.32 1.5 0 2.44 1.02 3.68 1.02 1.2 0 1.93-1.02 3.68-1.02 1.32 0 2.72.72 3.72 1.96-3.27 1.8-2.74 6.46.18 7.26z"/></svg></div>
+          <h3>iPhone</h3>
+          <p class="da-hint" id="iosHint">Tik hier</p>
+        </button>
+        <button class="da-card da-tap" id="androidCard" type="button">
+          <div class="da-ico big"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 6v8m0 0 3-3m-3 3-3-3"/></svg></div>
           <h3>Android</h3>
-          <p>Installeer met één tik:</p>
-          <button class="da-btn" id="androidInstall">App installeren</button>
-          <p class="da-note" id="androidNote" style="display:none">Lukt de knop niet? Open het menu (⋮) van je browser en kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.</p>
-        </div>
+          <p class="da-hint" id="androidHint">Tik om te installeren</p>
+        </button>
       </div>
     </div>
   </section>
@@ -905,8 +906,10 @@ renderCats();renderFeatured();renderGrid();renderCart();
   if(go) go.addEventListener('click',doInstall);
   if(later) later.addEventListener('click',function(){ localStorage.setItem('a2hs_snooze',Date.now()); hideBanner(); });
   if(menuInstall) menuInstall.addEventListener('click',function(){ var mm=document.getElementById('mobileMenu'); if(mm) mm.classList.remove('on'); hideBanner(); });
-  var aInstall=document.getElementById('androidInstall'), aNote=document.getElementById('androidNote');
-  if(aInstall) aInstall.addEventListener('click',function(){ if(dp){ dp.prompt(); dp.userChoice.then(function(){dp=null;}); } else if(aNote){ aNote.style.display='block'; } });
+  var iosCard=document.getElementById('iosCard'), iosHint=document.getElementById('iosHint');
+  var androidCard=document.getElementById('androidCard'), androidHint=document.getElementById('androidHint');
+  if(iosCard) iosCard.addEventListener('click',function(){ if(iosHint){ iosHint.textContent='Tik op het deel-icoon onderin en kies "Zet op beginscherm".'; iosHint.classList.add('show'); } });
+  if(androidCard) androidCard.addEventListener('click',function(){ if(dp){ dp.prompt(); dp.userChoice.then(function(){ dp=null; if(androidHint){ androidHint.textContent='Geïnstalleerd!'; androidHint.classList.add('show'); } }); } else if(androidHint){ androidHint.textContent='Open het menu (⋮) en kies "App installeren".'; androidHint.classList.add('show'); } });
   if(!isStandalone && isIOS && !snoozed()) setTimeout(showBanner,2500);
 })();
 </script>
