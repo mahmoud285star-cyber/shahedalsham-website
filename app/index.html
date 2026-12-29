@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="theme-color" content="#FBF6EA">
 <title>Shahed al Sham</title>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -500,7 +501,7 @@ function loadEcwid(){
     xProductBrowser("categoriesPerRow=3","views=list(60)","categoryView=list","searchView=list",`id=my-store-${ECWID_STORE}`);
     Ecwid.OnAPILoaded.add(()=>{ecState="ready";ecQueue.splice(0).forEach(f=>f())});
     Ecwid.OnPageLoaded.add(page=>{var t=(page&&page.type)||"";if(/CART|CHECKOUT|ORDER|PAYMENT/i.test(t)){$("#checkoutLoading").style.display="none";}});
-    Ecwid.OnOrderPlaced.add(order=>{cart=[];saveAll();refresh();rememberFromOrder(order)});
+    Ecwid.OnOrderPlaced.add(order=>{localStorage.removeItem("co_ts");cart=[];saveAll();refresh();rememberFromOrder(order)});
   };
   s.onerror=()=>{ecState="failed"};
   document.head.appendChild(s);
@@ -509,6 +510,7 @@ function ecReady(cb){ecState==="ready"?cb():ecQueue.push(cb)}
 function checkout(){
   if(!cart.length)return;
   if(!navigator.onLine){info("Geen internet","Maak verbinding met internet om af te rekenen.");return}
+  localStorage.setItem("co_ts",String(Date.now()));
   $("#checkoutLoading").style.display="block";$("#checkoutView").classList.add("on");
   loadEcwid();
   const fallback=setTimeout(()=>{if(ecState!=="ready"){hideCheckout();checkoutByMail()}},15000);
@@ -560,6 +562,7 @@ function rememberFromOrder(o){
   setTimeout(()=>toast("✓ Je gegevens zijn bewaard voor de volgende keer"),1500);
 }
 function hideCheckout(){
+  localStorage.removeItem("co_ts");
   $("#checkoutView").classList.remove("on");
   if(ecState==="ready")Ecwid.Cart.get(c=>{
     cart=(c.items||[]).filter(it=>ECWID_ID[it.product.id]).map(it=>{const m=ECWID_ID[it.product.id];return{id:m.p.id,v:m.i,n:it.quantity}});
@@ -593,7 +596,7 @@ function refresh(){
 }
 renderHome();renderCats();refresh();renderProfileSub();
 /* Terug van de betaalpagina (bijv. Mollie): de kassa staat in de link (#!/...). Open de kassa meteen weer. */
-if(location.hash.startsWith("#!/")){$("#checkoutLoading").style.display="block";$("#checkoutView").classList.add("on");loadEcwid()}
+(function(){var coTs=+localStorage.getItem("co_ts")||0;var ret=location.hash.indexOf("#!/")===0;var recent=coTs&&(Date.now()-coTs<5*60*1000);if(ret||recent){$("#checkoutLoading").style.display="block";$("#checkoutView").classList.add("on");loadEcwid();if(!ret){ecReady(function(){applyProfile(function(){Ecwid.openPage("cart");setTimeout(function(){$("#checkoutLoading").style.display="none"},8000)})})}}})();
 /* Alleen voor winkel-screenshots: #shot=home|cats|cat-flowers|product-oordopjes|cart|favs|more */
 (function(){
   const m=location.hash.match(/^#shot=(.+)$/);if(!m)return;
