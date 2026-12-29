@@ -1,7 +1,7 @@
 {
   "name": "Shahed al Sham",
   "short_name": "Shahed al Sham",
-  "start_url": "/",
+  "start_url": "/app/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

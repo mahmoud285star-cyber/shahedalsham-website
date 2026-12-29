@@ -900,18 +900,18 @@ renderCats();renderFeatured();renderGrid();renderCart();
   var isStandalone=window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
   var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
   function snoozed(){var t=localStorage.getItem('a2hs_snooze');return t && (Date.now()-(+t) < 7*24*3600*1000);}
-  function showBanner(){ if(isIOS){ sub.textContent='Tik op het deel-icoon onderin en kies "Zet op beginscherm".'; go.style.display='none'; } banner.classList.add('show'); }
+  function showBanner(){ banner.classList.add('show'); }
   function hideBanner(){ banner.classList.remove('show'); }
   window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); dp=e; if(!isStandalone && !snoozed()) showBanner(); });
   window.addEventListener('appinstalled',function(){ hideBanner(); dp=null; });
-  function doInstall(){ if(dp){ dp.prompt(); dp.userChoice.then(function(){ dp=null; hideBanner(); }); } else { showBanner(); } }
+  function doInstall(){ if(dp){ dp.prompt(); dp.userChoice.then(function(){ dp=null; hideBanner(); }); } else { location.href='/app/'; } }
   if(go) go.addEventListener('click',doInstall);
   if(later) later.addEventListener('click',function(){ localStorage.setItem('a2hs_snooze',Date.now()); hideBanner(); });
   if(menuInstall) menuInstall.addEventListener('click',function(){ var mm=document.getElementById('mobileMenu'); if(mm) mm.classList.remove('on'); hideBanner(); });
   var iosCard=document.getElementById('iosCard'), iosHint=document.getElementById('iosHint');
   var androidCard=document.getElementById('androidCard'), androidHint=document.getElementById('androidHint');
-  if(iosCard) iosCard.addEventListener('click',function(){ if(iosHint){ iosHint.textContent='Tik op het deel-icoon onderin en kies "Zet op beginscherm".'; iosHint.classList.add('show'); } });
-  if(androidCard) androidCard.addEventListener('click',function(){ if(dp){ dp.prompt(); dp.userChoice.then(function(){ dp=null; if(androidHint){ androidHint.textContent='Geïnstalleerd!'; androidHint.classList.add('show'); } }); } else if(androidHint){ androidHint.textContent='Open het menu (⋮) en kies "App installeren".'; androidHint.classList.add('show'); } });
+  if(iosCard) iosCard.addEventListener('click',function(){ location.href='/app/'; });
+  if(androidCard) androidCard.addEventListener('click',function(){ if(dp){ dp.prompt(); dp.userChoice.then(function(){ dp=null; if(androidHint){ androidHint.textContent='Geïnstalleerd!'; androidHint.classList.add('show'); } }); } else { location.href='/app/'; } });
   if(!isStandalone && isIOS && !snoozed()) setTimeout(showBanner,2500);
 })();
 </script>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EA">
+<title>Shahed al Sham</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Shahed al Sham">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF6EA;--cream-2:#F4EAD2;--paper:#FFFDF8;
+  --gold:#C9962B;--gold-light:#F2CF6B;--gold-deep:#94680F;--gold-soft:#F6E7BF;
+  --ink:#1E1810;--muted:#7A6A4F;--line:#EADBB8;--ok:#3E7A4E;--warn:#9A3B1E;
+  --gold-grad:linear-gradient(135deg,#F8DE86 0%,#E9B949 38%,#C9962B 70%,#A87818 100%);
+  --script:"Great Vibes",cursive;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Inter",system-ui,sans-serif;
+  --tabh:64px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:15px;user-select:none}
+button,input{font:inherit;color:inherit;border:0;background:none;outline:0}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+.eur{font-variant-numeric:tabular-nums}
+#splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:var(--cream);transition:opacity .5s}
+#splash.hide{opacity:0;pointer-events:none}
+#splash img{width:210px;height:210px;border-radius:50%;box-shadow:0 12px 44px rgba(148,104,15,.28);animation:spl 1.6s ease-in-out infinite}
+@keyframes spl{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#iosbar{position:fixed;left:12px;right:12px;bottom:calc(var(--tabh) + var(--safe-b) + 12px);z-index:9000;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(80,55,10,.16);padding:12px 14px;display:none;gap:10px;align-items:center;font-size:.86rem;line-height:1.4}
+#iosbar.show{display:flex}
+#iosbar b{font-weight:700;color:var(--gold-deep)}
+#iosbar button{margin-left:auto;color:var(--muted);font-size:1.3rem;padding:0 4px}
+
+/* Schermen */
+.screen{position:absolute;inset:0;bottom:calc(var(--tabh) + var(--safe-b));overflow-y:auto;overflow-x:hidden;padding-top:var(--safe-t);display:none;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.screen.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.pad{padding:0 18px}
+.title{font-family:var(--serif);font-weight:700;font-size:1.9rem;line-height:1.1;padding:18px 18px 6px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;padding:22px 18px 10px}
+.sec-h h2{font-family:var(--serif);font-size:1.4rem;font-weight:700}
+.sec-h button{color:var(--gold-deep);font-size:.85rem;font-weight:600}
+
+/* Home-kop */
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px 6px}
+.logo{display:block;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 1.5px var(--gold-light),0 4px 12px rgba(201,150,43,.3)}
+.logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.top b{font-family:var(--script);font-weight:400;font-size:1.75rem;line-height:1}
+.top .bell{margin-left:auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line)}
+.searchbar{margin:12px 18px 0;display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:14px;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
+.searchbar input{flex:1;color:var(--ink)}
+
+/* Banner */
+.banner{margin:16px 18px 0;border-radius:20px;padding:22px 20px;background:var(--ink);color:var(--cream);position:relative;overflow:hidden;min-height:150px}
+.banner:after{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(242,207,107,.45),transparent 65%)}
+.banner small{color:var(--gold-light);letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;font-weight:600}
+.banner h3{font-family:var(--serif);font-size:1.7rem;line-height:1.05;margin:6px 0 14px;max-width:62%}
+.banner .gold{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner button{position:relative;z-index:1;height:38px;padding:0 18px;border-radius:999px;background:var(--gold-grad);color:var(--ink);font-weight:700;font-size:.85rem}
+.banner img{position:absolute;right:12px;bottom:12px;width:118px;height:118px;border-radius:16px;object-fit:cover;z-index:1;box-shadow:0 0 0 2px var(--gold)}
+
+/* Categorie-rondjes */
+.cats{display:flex;gap:14px;overflow-x:auto;padding:4px 18px 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;width:72px;text-align:center;font-size:.72rem;font-weight:500;line-height:1.25}
+.cat i{display:block;width:68px;height:68px;margin:0 auto 7px;border-radius:50%;background:center/cover;box-shadow:0 0 0 2px var(--cream),0 0 0 3.5px var(--gold-light)}
+
+/* Producten */
+.row{display:flex;gap:12px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:0 18px}
+.row::-webkit-scrollbar{display:none}
+.row .card{flex:none;width:156px;scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:0 18px 24px}
+.card{position:relative;text-align:left}
+.card .ph{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card h4{font-size:.84rem;font-weight:500;line-height:1.3;margin:8px 2px 3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{display:flex;gap:6px;align-items:baseline;font-weight:700;font-size:.95rem;padding:0 2px}
+.price s{color:var(--muted);font-weight:400;font-size:.78rem}
+.price .sale{color:var(--warn)}
+.tag{position:absolute;left:8px;top:8px;font-size:.66rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--paper);color:var(--gold-deep);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tag.sale{background:var(--warn);color:#fff}
+.tag.out{background:var(--ink);color:var(--gold-light)}
+.fav{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;background:rgba(255,253,248,.92);display:grid;place-items:center;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.fav.on{color:var(--warn)}
+.fav.on svg{fill:currentColor}
+.add{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:var(--gold-grad);display:grid;place-items:center;box-shadow:0 3px 10px rgba(201,150,43,.45)}
+
+/* Chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 18px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:.84rem;font-weight:500}
+.chip.on{background:var(--ink);color:var(--gold-light);border-color:var(--ink)}
+
+/* Categorie-tegels */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:8px 18px 24px}
+.tile{position:relative;aspect-ratio:1/1.05;border-radius:18px;overflow:hidden;text-align:left}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(30,24,16,.85))}
+.tile span{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;color:#fff;font-family:var(--serif);font-size:1.2rem;font-weight:700;line-height:1.05}
+.tile small{display:block;font-family:var(--sans);font-size:.7rem;font-weight:500;color:var(--gold-light);margin-top:3px}
+
+/* Productdetail (schuift over alles heen) */
+.sheet{position:absolute;inset:0;z-index:30;background:var(--cream);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow-y:auto;scrollbar-width:none;padding-bottom:110px}
+.sheet::-webkit-scrollbar{display:none}
+.sheet.on{transform:none}
+.sheet .back,.sheet .fav2{position:absolute;top:calc(14px + var(--safe-t));z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(255,253,248,.95);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.sheet .back{left:14px}.sheet .fav2{right:14px}
+.sheet .fav2.on{color:var(--warn)}.sheet .fav2.on svg{fill:currentColor}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--paper)}
+.gallery::-webkit-scrollbar{display:none}
+.gallery img{flex:none;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start}
+.dots{display:flex;justify-content:center;gap:6px;margin:-22px 0 10px;position:relative}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(30,24,16,.25);transition:width .2s}
+.dots i.on{width:18px;background:var(--gold)}
+.pd{padding:16px 18px}
+.pd .cat-l{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+.pd h1{font-family:var(--serif);font-size:1.8rem;line-height:1.08;margin:6px 0 10px}
+.pd .price{font-size:1.4rem}
+.pd .price s{font-size:1rem}
+.save{font-size:.74rem;font-weight:700;color:var(--ok);background:#E7F2E9;border-radius:6px;padding:3px 7px;margin-left:4px}
+.pd p{color:#4b3f2c;line-height:1.6;margin:14px 0}
+.variants{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.variants button{width:56px;height:56px;border-radius:12px;overflow:hidden;border:2px solid transparent;box-shadow:0 0 0 1px var(--line)}
+.variants button.on{border-color:var(--gold)}
+.variants img{width:100%;height:100%;object-fit:cover}
+.perks{display:grid;gap:10px;margin-top:6px}
+.perks div{display:flex;gap:10px;align-items:center;font-size:.85rem;color:var(--muted)}
+.perks svg{color:var(--gold-deep);flex:none}
+.buybar{position:absolute;left:0;right:0;bottom:0;z-index:31;display:flex;gap:10px;align-items:center;padding:12px 18px calc(12px + var(--safe-b));background:rgba(251,246,234,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.buybar.on{transform:none}
+.qty{display:flex;align-items:center;height:50px;border-radius:999px;border:1px solid var(--line);background:var(--paper)}
+.qty button{width:40px;height:50px;font-size:1.2rem;font-weight:600}
+.qty span{min-width:20px;text-align:center;font-weight:700}
+.btn{flex:1;height:50px;border-radius:999px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-gold{background:var(--gold-grad);color:var(--ink);box-shadow:0 6px 18px rgba(201,150,43,.35)}
+.btn-dark{background:var(--ink);color:var(--gold-light)}
+.btn:disabled{opacity:.45}
+
+/* Mandje */
+.line{display:flex;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.line img{width:76px;height:76px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
+.line .m{flex:1;min-width:0}
+.line h4{font-size:.9rem;font-weight:600;line-height:1.3}
+.line .row2{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.line .qty{height:34px}.line .qty button{width:32px;height:34px;font-size:1rem}
+.totals{margin:16px 18px;padding:16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);display:grid;gap:8px;font-size:.9rem}
+.totals div{display:flex;justify-content:space-between}
+.totals .t{font-weight:700;font-size:1.1rem;border-top:1px solid var(--line);padding-top:10px}
+.totals small{color:var(--muted);font-size:.76rem}
+.empty{text-align:center;padding:60px 30px;color:var(--muted)}
+.empty .ic{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:var(--gold-soft);display:grid;place-items:center;color:var(--gold-deep)}
+.empty h3{font-family:var(--serif);font-size:1.5rem;color:var(--ink);margin-bottom:6px}
+.empty .btn{margin:18px auto 0;max-width:220px}
+
+/* Meer */
+.list{margin:8px 18px;border-radius:16px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.list a,.list button{display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;border-bottom:1px solid var(--line);text-align:left;color:var(--ink);text-decoration:none;font-size:.93rem}
+.list > :last-child{border-bottom:0}
+.list .ic{width:36px;height:36px;border-radius:10px;background:var(--gold-soft);color:var(--gold-deep);display:grid;place-items:center;flex:none}
+.list small{display:block;color:var(--muted);font-size:.78rem}
+.list .chev{margin-left:auto;color:var(--muted)}
+.brand{text-align:center;padding:26px 18px 10px}
+.brand .logo{width:96px;height:96px;margin:0 auto 12px}
+.brand b{font-family:var(--script);font-weight:400;font-size:2.2rem}
+.brand p{color:var(--muted);font-size:.85rem}
+
+/* Tabbalk */
+.tabs{position:absolute;left:0;right:0;bottom:0;height:calc(var(--tabh) + var(--safe-b));padding-bottom:var(--safe-b);display:flex;background:rgba(255,253,248,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:20}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.66rem;font-weight:600;color:var(--muted);position:relative}
+.tabs button.on{color:var(--ink)}
+.tabs button.on svg{color:var(--gold-deep)}
+.tabs button.on:before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:var(--gold-grad)}
+.tabs .n{position:absolute;top:7px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:9px;background:var(--gold-grad);color:var(--ink);font-size:.64rem;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid var(--paper)}
+.tabs .n[data-n="0"]{display:none}
+
+/* Mijn gegevens */
+.profile{position:absolute;inset:0;z-index:35;background:var(--cream);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.profile.on{transform:none}
+.form{flex:1;overflow-y:auto;padding:6px 18px 30px;user-select:text}
+.form p.note{color:var(--muted);font-size:.84rem;line-height:1.5;margin:4px 0 16px}
+.form label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin:12px 0 5px}
+.form input,.form select{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-size:1rem;color:var(--ink)}
+.form input:focus,.form select:focus{border-color:var(--gold)}
+.form .two{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.form .btn{width:100%;margin-top:20px}
+.form .wis{display:block;margin:16px auto 0;color:var(--warn);font-size:.88rem;font-weight:600}
+/* Kassa */
+.checkout{position:absolute;inset:0;z-index:40;background:var(--cream);display:none;flex-direction:column}
+.checkout.on{display:flex}
+.co-head{flex:none;display:flex;align-items:center;gap:12px;height:calc(58px + var(--safe-t));padding:var(--safe-t) 14px 0;border-bottom:1px solid var(--line);background:var(--paper)}
+.co-head button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.co-head b{font-family:var(--serif);font-size:1.35rem}
+.co-head span{margin-left:auto;display:flex;align-items:center;gap:5px;color:var(--ok);font-size:.8rem;font-weight:600}
+.co-body{flex:1;overflow-y:auto;padding:14px 14px 40px;user-select:text}
+.co-loading{text-align:center;color:var(--muted);padding:70px 0}
+.spin{width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--gold-soft);border-top-color:var(--gold);animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* Melding */
+.toast{position:absolute;left:50%;bottom:calc(var(--tabh) + var(--safe-b) + 14px);transform:translate(-50%,20px);opacity:0;z-index:50;background:var(--ink);color:var(--gold-light);padding:11px 18px;border-radius:999px;font-size:.85rem;font-weight:600;white-space:nowrap;transition:.25s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:absolute;inset:0;z-index:60;background:rgba(30,24,16,.5);display:none;align-items:flex-end}
+.modal.on{display:flex}
+.modal .box{width:100%;background:var(--cream);border-radius:24px 24px 0 0;padding:24px 20px calc(24px + var(--safe-b));text-align:center;animation:up .3s}
+@keyframes up{from{transform:translateY(100%)}}
+.modal h3{font-family:var(--serif);font-size:1.6rem;margin:10px 0 6px}
+.modal p{color:var(--muted);font-size:.9rem;line-height:1.55;margin-bottom:18px}
+</style>
+</head>
+<body>
+
+<div id="splash"><img src="img/logo.webp" alt="Shahed al Sham"></div>
+<div id="iosbar"><span>Installeer als app: tik op <b>delen</b> en kies <b>Zet op beginscherm</b>.</span><button id="iosbarX" aria-label="Sluiten">×</button></div>
+
+<!-- HOME -->
+<section class="screen on" id="home">
+  <div class="top">
+    <span class="logo"><img src="img/logo.webp" alt=""></span>
+    <b>Shahed al Sham</b>
+    <button class="bell" aria-label="Meldingen"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
+  </div>
+  <label class="searchbar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" placeholder="Zoek cadeaus, rozen, speelgoed…"></label>
+  <div id="homeBody">
+    <div class="banner">
+      <small>Aanbieding</small>
+      <h3>Tot <span class="gold">−43%</span> op favorieten</h3>
+      <button onclick="openP('crystal')">Bekijk nu</button>
+      <img id="bannerImg" alt="">
+    </div>
+    <div class="sec-h"><h2>Categorieën</h2><button onclick="tab('cats')">Alles</button></div>
+    <div class="cats" id="catRow"></div>
+    <div class="sec-h"><h2>Eeuwige rozen</h2><button onclick="openCat('flowers')">Meer</button></div>
+    <div class="row" id="roses"></div>
+    <div class="sec-h"><h2>Populair</h2></div>
+    <div class="grid" id="popular"></div>
+  </div>
+  <div id="searchBody" style="display:none">
+    <div class="sec-h"><h2 id="searchH">Resultaten</h2></div>
+    <div class="grid" id="results"></div>
+  </div>
+</section>
+
+<!-- CATEGORIEËN -->
+<section class="screen" id="cats">
+  <h1 class="title">Categorieën</h1>
+  <div id="catTiles" class="tiles"></div>
+  <div id="catList" style="display:none">
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- FAVORIETEN -->
+<section class="screen" id="favs">
+  <h1 class="title">Favorieten</h1>
+  <div id="favBody"></div>
+</section>
+
+<!-- MANDJE -->
+<section class="screen" id="cart">
+  <h1 class="title">Winkelmandje</h1>
+  <div id="cartBody"></div>
+</section>
+
+<!-- MEER -->
+<section class="screen" id="more">
+  <div class="brand"><span class="logo"><img src="img/logo.webp" alt=""></span><b>Shahed al Sham</b><p>Cadeaus, eeuwige rozen, speelgoed &amp; accessoires</p></div>
+  <div class="list">
+    <button onclick="openProfile()"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span>Mijn gegevens<small id="profSub">Eén keer invullen, sneller afrekenen</small></span><span class="chev">›</span></button>
+  </div>
+  <div class="list">
+    <a href="tel:+3197008351795"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span>Bel ons<small>+31 970 083 517 95</small></span><span class="chev">›</span></a>
+    <a href="mailto:shahedalsham46@gmail.com"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span>E-mail<small>shahedalsham46@gmail.com</small></span><span class="chev">›</span></a>
+  </div>
+  <div class="list">
+    <button onclick="info('Bezorging','Je bestelling wordt zorgvuldig verpakt en verzonden. De verzendkosten zie je bij het afrekenen.')"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span>Bezorging</span><span class="chev">›</span></button>
+    <button onclick="info('Veilig betalen','Je betaalt via onze beveiligde kassa. Je gegevens worden versleuteld verstuurd.')"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span>Veilig betalen</span><span class="chev">›</span></button>
+    <button onclick="info('Meldingen','Krijg als eerste bericht over nieuwe producten en aanbiedingen. Dit is iets wat een app kan en een website niet.')"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span>Meldingen<small>Nieuwe producten &amp; acties</small></span><span class="chev">›</span></button>
+  </div>
+  <div class="list">
+    <a href="https://shahedalsham.netlify.app/privacy.html" target="_blank" rel="noopener"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Privacybeleid</span><span class="chev">›</span></a>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:.75rem;padding:14px 0 24px">Versie 1.0</p>
+</section>
+
+<!-- PRODUCTDETAIL -->
+<div class="sheet" id="sheet">
+  <button class="back" onclick="closeP()" aria-label="Terug"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="fav2" id="pFav" aria-label="Favoriet"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></button>
+  <div class="gallery" id="gal"></div>
+  <div class="dots" id="dots"></div>
+  <div class="pd" id="pd"></div>
+</div>
+<div class="buybar" id="buybar">
+  <div class="qty"><button onclick="pq(-1)">−</button><span id="pQty">1</span><button onclick="pq(1)">+</button></div>
+  <button class="btn btn-gold" id="pAdd">In winkelmandje</button>
+</div>
+
+<!-- TABBALK -->
+<nav class="tabs" id="tabs">
+  <button data-t="home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-t="cats"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Categorieën</button>
+  <button data-t="favs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Favorieten</button>
+  <button data-t="cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Mandje<span class="n" id="cartN" data-n="0">0</span></button>
+  <button data-t="more"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Meer</button>
+</nav>
+
+<!-- MIJN GEGEVENS (alleen op deze telefoon bewaard) -->
+<div class="profile" id="profileView">
+  <div class="co-head">
+    <button onclick="closeProfile()" aria-label="Terug"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <b>Mijn gegevens</b>
+  </div>
+  <form class="form" id="profForm" onsubmit="event.preventDefault();saveProfile()">
+    <p class="note">Vul dit één keer in. Bij het afrekenen worden je gegevens dan automatisch ingevuld. Ze worden alleen op deze telefoon bewaard.</p>
+    <label for="pfName">Naam</label><input id="pfName" autocomplete="name" required>
+    <label for="pfEmail">E-mailadres</label><input id="pfEmail" type="email" autocomplete="email" inputmode="email" required>
+    <label for="pfPhone">Telefoon</label><input id="pfPhone" type="tel" autocomplete="tel" inputmode="tel">
+    <label for="pfStreet">Straat en huisnummer</label><input id="pfStreet" autocomplete="street-address">
+    <div class="two">
+      <div><label for="pfZip">Postcode</label><input id="pfZip" autocomplete="postal-code"></div>
+      <div><label for="pfCity">Plaats</label><input id="pfCity" autocomplete="address-level2"></div>
+    </div>
+    <label for="pfCountry">Land</label>
+    <select id="pfCountry" autocomplete="country"><option value="NL">Nederland</option><option value="BE">België</option><option value="DE">Duitsland</option><option value="FR">Frankrijk</option><option value="GB">Verenigd Koninkrijk</option></select>
+    <button class="btn btn-gold" type="submit">Opslaan</button>
+    <button class="wis" type="button" id="pfClear" onclick="clearProfile()">Mijn gegevens wissen</button>
+  </form>
+</div>
+
+<!-- KASSA (Ecwid, winkel 140275781) -->
+<div class="checkout" id="checkoutView">
+  <div class="co-head">
+    <button onclick="hideCheckout()" aria-label="Terug"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <b>Afrekenen</b>
+    <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Veilig</span>
+  </div>
+  <div class="co-body">
+    <div class="co-loading" id="checkoutLoading"><div class="spin"></div>Je mandje wordt klaargezet…</div>
+    <div id="my-store-140275781"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="box"><span class="logo" style="width:56px;height:56px;margin:0 auto;display:block"><img src="img/logo.webp" alt=""></span><h3 id="mH"></h3><p id="mP"></p><button class="btn btn-dark" style="width:100%" onclick="$('#modal').classList.remove('on')">Oké</button></div></div>
+
+<script>
+const IMG=(p,f)=>`https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/products/${p}/${f}.jpg`;
+const CI=id=>`https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/categories/${id}.jpg`;
+const CATS={
+  flowers:{name:"Bloemen",img:CI("208930005/6383462523")},
+  toys:{name:"Speelgoed",img:CI("208930006/6383462557")},
+  gifts:{name:"Cadeaus & Gadgets",img:CI("208930004/6383432224")},
+  watches:{name:"Horloges & Accessoires",img:CI("208930003/6383434227")},
+  beauty:{name:"Beauty & Verzorging",img:CI("208930007/6383462585")},
+  frames:{name:"Fotolijsten",img:CI("208930008/6383466370")}
+};
+const P=[
+  {id:"crystal",name:"Crystal Hair Removal",cat:"beauty",price:7.26,was:12.70,v:[["867790538","6284743755"]],d:"Herbruikbare kristallen ontharingstool voor een gladde huid — zonder batterijen, zonder gedoe. Compact en makkelijk mee te nemen."},
+  {id:"reaction",name:"Reaction Challenge",cat:"toys",price:45.98,was:66.55,v:[["868064290","6284842327"]],d:"Snel, spannend spel dat reactievermogen en concentratie test. Ideaal voor de hele familie en op feestjes."},
+  {id:"keuken",name:"Speelkeuken in Koffer",cat:"toys",price:24.20,v:[["868058792","6286856103"]],d:"Complete speelkeuken die handig opbergt in een koffer. Stimuleert fantasierijk rollenspel en is overal mee naartoe te nemen."},
+  {id:"gereedschap",name:"Kinder Gereedschapsset in Koffer",cat:"toys",price:24.20,v:[["868058804","6286867614"]],d:"Speelgereedschap voor kleine klussers, overzichtelijk opgeborgen in een stevige koffer."},
+  {id:"rc-cam",name:"RC Off-Road Auto met Camera",cat:"toys",price:38.72,v:[["868061071","6286867716"]],d:"Robuuste op afstand bestuurbare off-road auto met ingebouwde camera — avontuur vanuit het perspectief van de auto."},
+  {id:"blaster",name:"Automatische Soft Bullet Blaster",cat:"toys",price:48.40,v:[["868061076","6286875432"]],d:"Automatische blaster met zachte pijltjes voor actievol en veilig speelplezier, binnen en buiten."},
+  {id:"werkbank",name:"Deluxe Gereedschapsset in Trolley – Complete Werkbank",cat:"toys",price:24.20,v:[["868058818","6286880133"]],d:"Uitgebreide speelwerkbank in een trolley met wieltjes. Alles bij elkaar en makkelijk te verplaatsen."},
+  {id:"stunt",name:"RC Stuntauto",cat:"toys",price:30.25,v:[["868061089","6286885866"]],d:"Wendbare stuntauto op afstandsbediening die draait, kantelt en flipt. Gegarandeerd spektakel."},
+  {id:"haarstyling",name:"3-in-1 Haarstyling Set",cat:"beauty",price:133.10,soldout:true,v:[["868061093","6286889541"]],d:"Veelzijdige stylingset om te stylen, krullen en glad te maken — drie functies in één."},
+  {id:"echte-rozen",name:"Eeuwige Echte Rozen",cat:"flowers",price:36.30,v:[["868061097","6286889583"]],d:"Echte rozen, speciaal geconserveerd zodat ze lang mooi blijven. Een liefdevol cadeau dat blijft."},
+  {id:"rode-rozen",name:"Eeuwige Rode Rozen",cat:"flowers",price:36.30,v:[["868058866","6286894778"]],d:"Klassieke rode eeuwige rozen — het tijdloze symbool van liefde, prachtig gepresenteerd."},
+  {id:"roze-rozen",name:"Eeuwige Roze Rozen",cat:"flowers",price:36.30,v:[["868061140","6286897628"]],d:"Zachtroze eeuwige rozen voor een romantisch en elegant gebaar."},
+  {id:"roos-doos",name:"Luxe Roos Geschenkdoos",cat:"flowers",price:18.15,v:[["868058991","6286967415"]],d:"Luxe geschenkdoos met roos — direct klaar om te geven, voor elke gelegenheid."},
+  {id:"echte-eeuwig",name:"Echte Eeuwige Rozen",cat:"flowers",price:26.62,v:[["868080800","6286962484"]],d:"Geconserveerde echte rozen die hun schoonheid lang behouden, zonder water of verzorging."},
+  {id:"aansteker",name:"Elektrische Aansteker",cat:"gifts",price:7.26,v:[["874867469","6370496154"]],d:"Oplaadbare elektrische aansteker — windbestendig, zonder gas en praktisch in gebruik."},
+  {id:"led-lijst",name:"Luxe LED Fotolijst 360° Draaibaar",cat:"frames",price:36.30,v:[["874867488","6370531501"]],d:"Draaibare fotolijst met LED-verlichting die jouw mooiste herinneringen in de schijnwerpers zet."},
+  {id:"telhouder",name:"Auto Telefoonhouder",cat:"gifts",price:7.26,v:[["875560414","6377999989"]],d:"Stevige telefoonhouder voor in de auto, zodat je navigatie altijd goed in zicht is."},
+  {id:"oordopjes",name:"Draadloze Oordopjes",cat:"gifts",price:12.10,v:[["875562871","6378009013"],["875562888","6378009179"],["875557929","6378019593"],["875560438","6378026260"],["875562897","6378025388"],["875560443","6378026481"],["875562902","6378031547"],["875560449","6378032338"]],d:"Draadloze oordopjes met handige oplaadcase. Verkrijgbaar in meerdere modellen en kleuren."},
+  {id:"drinkfles",name:"Kinderdrinkfles",cat:"gifts",price:15.73,v:[["875562913","6378032438"],["875829210","6378040799"],["875859526","6380047774"],["875858540","6380047832"],["875858543","6380048905"]],d:"Vrolijke drinkfles voor kinderen — handig voor school, sport en onderweg. Kies je favoriete ontwerp."},
+  {id:"fotolijst",name:"Fotolijst",cat:"frames",price:24.20,v:[["875859540","6380048658"],["875858549","6380061832"]],d:"Stijlvolle fotolijst voor je dierbaarste momenten. Verkrijgbaar in meerdere uitvoeringen."},
+  {id:"horloge",name:"Horloge",cat:"watches",price:9.68,v:[["875858551","6380061946"],["875857042","6380061481"],["875858553","6380072681"],["875859548","6380074157"],["875859550","6380080599"],["875857070","6380075475"],["875858572","6380084586"],["875858573","6380087393"]],d:"Stijlvol horloge voor dagelijks gebruik of als cadeau. Kies uit verschillende modellen."},
+  {id:"zonnebril",name:"Zonnebril met Bluetooth",cat:"watches",price:12.10,v:[["875859564","6380110769"]],d:"Zonnebril met ingebouwde Bluetooth-audio: luister muziek of bel handsfree, met stijl."}
+];
+P.forEach(p=>p.imgs=p.v.map(x=>IMG(x[0],x[1])));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const byId=id=>P.find(p=>p.id===id);
+const eur=n=>"€"+n.toFixed(2).replace(".",",");
+const HEART='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+const PLUS='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E1810" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg>';
+let favs=JSON.parse(localStorage.getItem("app_favs")||"[]");
+let cart=JSON.parse(localStorage.getItem("app_cart")||"[]");
+const saveAll=()=>{localStorage.setItem("app_favs",JSON.stringify(favs));localStorage.setItem("app_cart",JSON.stringify(cart))};
+
+function priceHTML(p,big){return p.was?`<span class="sale eur">${eur(p.price)}</span><s class="eur">${eur(p.was)}</s>${big?`<span class="save">Je bespaart ${eur(p.was-p.price)}</span>`:""}`:`<span class="eur">${eur(p.price)}</span>`}
+function card(p){
+  const tag=p.soldout?'<span class="tag out">Uitverkocht</span>':p.was?`<span class="tag sale">−${Math.round((1-p.price/p.was)*100)}%</span>`:p.v.length>1?`<span class="tag">${p.v.length} modellen</span>`:"";
+  return `<div class="card" onclick="openP('${p.id}')"><div class="ph"><img src="${p.imgs[0]}" alt="" loading="lazy">${tag}
+    <button class="fav ${favs.includes(p.id)?"on":""}" onclick="event.stopPropagation();toggleFav('${p.id}')" aria-label="Favoriet">${HEART}</button>
+    ${p.soldout?"":`<button class="add" onclick="event.stopPropagation();addCart('${p.id}',0,1)" aria-label="Toevoegen">${PLUS}</button>`}</div>
+    <h4>${p.name}</h4><div class="price">${priceHTML(p)}</div></div>`;
+}
+
+/* Home */
+function renderHome(){
+  $("#bannerImg").src=byId("crystal").imgs[0];
+  $("#catRow").innerHTML=Object.entries(CATS).map(([k,c])=>`<button class="cat" onclick="openCat('${k}')"><i style="background-image:url('${c.img}')"></i>${c.name.split(" &")[0]}</button>`).join("");
+  $("#roses").innerHTML=P.filter(p=>p.cat==="flowers").map(card).join("");
+  $("#popular").innerHTML=["reaction","led-lijst","oordopjes","horloge","rc-cam","drinkfles","zonnebril","keuken"].map(id=>card(byId(id))).join("");
+}
+$("#q").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();
+  $("#homeBody").style.display=q?"none":"";$("#searchBody").style.display=q?"":"none";
+  if(!q)return;
+  const r=P.filter(p=>(p.name+" "+CATS[p.cat].name+" "+p.d).toLowerCase().includes(q));
+  $("#searchH").textContent=r.length?`${r.length} resultaten`:"Niets gevonden";
+  $("#results").innerHTML=r.map(card).join("");
+});
+
+/* Categorieën */
+let curCat="";
+function renderCats(){
+  $("#catTiles").innerHTML=Object.entries(CATS).map(([k,c])=>`<button class="tile" onclick="openCat('${k}')"><img src="${c.img}" alt=""><span>${c.name}<small>${P.filter(p=>p.cat===k).length} producten</small></span></button>`).join("");
+}
+function openCat(k){
+  tab("cats");curCat=k;
+  $("#catTiles").style.display="none";$("#catList").style.display="";
+  $("#cats .title").textContent=CATS[k].name;
+  $("#chips").innerHTML=`<button class="chip" onclick="closeCat()">‹ Alle</button>`+Object.entries(CATS).map(([c,v])=>`<button class="chip ${c===k?"on":""}" onclick="openCat('${c}')">${v.name.split(" &")[0]}</button>`).join("");
+  $("#catGrid").innerHTML=P.filter(p=>p.cat===k).map(card).join("");
+  $("#cats").scrollTop=0;
+}
+function closeCat(){curCat="";$("#catTiles").style.display="";$("#catList").style.display="none";$("#cats .title").textContent="Categorieën"}
+
+/* Favorieten */
+function renderFavs(){
+  const f=favs.map(byId).filter(Boolean);
+  $("#favBody").innerHTML=f.length?`<div class="grid" style="padding-top:8px">${f.map(card).join("")}</div>`:
+    `<div class="empty"><div class="ic">${HEART.replace(/16/g,"34")}</div><h3>Nog geen favorieten</h3><p>Tik op het hartje bij een product om het hier te bewaren.</p><button class="btn btn-dark" onclick="tab('home')">Ontdek producten</button></div>`;
+}
+function toggleFav(id){
+  favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];saveAll();
+  toast(favs.includes(id)?"♥ Bewaard in favorieten":"Verwijderd uit favorieten");refresh();
+}
+
+/* Mandje */
+function addCart(id,v,n){
+  const l=cart.find(x=>x.id===id&&x.v===v);
+  l?l.n+=n:cart.push({id,v,n});saveAll();toast("✓ Toegevoegd aan je mandje");refresh();
+}
+function setQty(i,d){cart[i].n+=d;if(cart[i].n<1)cart.splice(i,1);saveAll();refresh()}
+function renderCart(){
+  const count=cart.reduce((a,l)=>a+l.n,0);
+  $("#cartN").textContent=count;$("#cartN").dataset.n=count;
+  if(!cart.length){$("#cartBody").innerHTML=`<div class="empty"><div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><h3>Je mandje is leeg</h3><p>Vind iets bijzonders voor iemand speciaal.</p><button class="btn btn-dark" onclick="tab('home')">Begin met winkelen</button></div>`;return}
+  const sum=cart.reduce((a,l)=>a+byId(l.id).price*l.n,0);
+  const was=cart.reduce((a,l)=>{const p=byId(l.id);return a+((p.was||p.price)-p.price)*l.n},0);
+  $("#cartBody").innerHTML=cart.map((l,i)=>{const p=byId(l.id);return `<div class="line"><img src="${p.imgs[l.v]||p.imgs[0]}" alt="" onclick="openP('${p.id}')"><div class="m"><h4>${p.name}</h4>${p.v.length>1?`<small style="color:var(--muted);font-size:.76rem">Model ${l.v+1}</small>`:""}<div class="row2"><div class="qty"><button onclick="setQty(${i},-1)">−</button><span>${l.n}</span><button onclick="setQty(${i},1)">+</button></div><b class="eur">${eur(p.price*l.n)}</b></div></div></div>`}).join("")+
+  `<div class="totals"><div><span>Subtotaal</span><span class="eur">${eur(sum)}</span></div>${was>0?`<div style="color:var(--ok)"><span>Je bespaart</span><span class="eur">−${eur(was)}</span></div>`:""}<div class="t"><span>Totaal</span><span class="eur">${eur(sum)}</span></div><small>Prijzen incl. btw. Verzendkosten zie je bij het afrekenen.</small></div>
+  <div class="pad" style="padding-bottom:24px"><button class="btn btn-gold" style="width:100%" onclick="checkout()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Veilig afrekenen</button></div>`;
+}
+
+/* Productdetail */
+let cur=null,curV=0,curQ=1;
+function openP(id){
+  const p=byId(id);cur=p;curV=0;curQ=1;$("#pQty").textContent=1;
+  $("#gal").innerHTML=p.imgs.map(u=>`<img src="${u}" alt="">`).join("");$("#gal").scrollLeft=0;
+  $("#dots").innerHTML=p.imgs.length>1?p.imgs.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join(""):"";
+  $("#pd").innerHTML=`<div class="cat-l">${CATS[p.cat].name}</div><h1>${p.name}</h1><div class="price">${priceHTML(p,true)}</div>
+    ${p.v.length>1?`<p style="margin:16px 0 6px;font-weight:600;color:var(--ink)">Kies je model</p><div class="variants">${p.imgs.map((u,i)=>`<button class="${i?"":"on"}" onclick="pickV(${i})"><img src="${u}" alt="Model ${i+1}"></button>`).join("")}</div>`:""}
+    <p>${p.d}</p>
+    <div class="perks"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Veilig afrekenen</div><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Mooi als cadeau</div></div>`;
+  $("#pFav").classList.toggle("on",favs.includes(id));
+  $("#pAdd").disabled=!!p.soldout;$("#pAdd").textContent=p.soldout?"Uitverkocht":"In winkelmandje · "+eur(p.price);
+  $("#sheet").scrollTop=0;$("#sheet").classList.add("on");$("#buybar").classList.add("on");
+}
+function closeP(){$("#sheet").classList.remove("on");$("#buybar").classList.remove("on")}
+function pickV(i){curV=i;$$("#pd .variants button").forEach((b,j)=>b.classList.toggle("on",i===j));$("#gal").scrollTo({left:i*$("#gal").clientWidth,behavior:"smooth"})}
+function pq(d){curQ=Math.max(1,curQ+d);$("#pQty").textContent=curQ;$("#pAdd").textContent="In winkelmandje · "+eur(cur.price*curQ)}
+$("#gal").addEventListener("scroll",()=>{const i=Math.round($("#gal").scrollLeft/$("#gal").clientWidth);$$("#dots i").forEach((d,j)=>d.classList.toggle("on",i===j))});
+$("#pAdd").onclick=()=>{addCart(cur.id,curV,curQ);closeP()};
+$("#pFav").onclick=()=>{toggleFav(cur.id);$("#pFav").classList.toggle("on",favs.includes(cur.id))};
+
+/* Kassa: mandje gaat naar de Ecwid-kassa van de winkel (zelfde als de website) */
+const ECWID_STORE=140275781;
+const ECWID_ID={};P.forEach(p=>p.v.forEach((x,i)=>ECWID_ID[x[0]]={p,i}));
+let ecState="idle";const ecQueue=[];
+function loadEcwid(){
+  if(ecState!=="idle")return;ecState="loading";
+  window.ec=window.ec||{};ec.config=ec.config||{};ec.config.storefrontUrls={cleanUrls:false};
+  ec.storefront=ec.storefront||{};ec.storefront.show_breadcrumbs=false;
+  const s=document.createElement("script");s.setAttribute("data-cfasync","false");s.charset="utf-8";
+  s.src=`https://app.ecwid.com/script.js?${ECWID_STORE}&data_platform=code`;
+  s.onload=()=>{
+    xProductBrowser("categoriesPerRow=3","views=list(60)","categoryView=list","searchView=list",`id=my-store-${ECWID_STORE}`);
+    Ecwid.OnAPILoaded.add(()=>{ecState="ready";ecQueue.splice(0).forEach(f=>f())});
+    Ecwid.OnPageLoaded.add(()=>{$("#checkoutLoading").style.display="none"});
+    Ecwid.OnOrderPlaced.add(order=>{cart=[];saveAll();refresh();rememberFromOrder(order)});
+  };
+  s.onerror=()=>{ecState="failed"};
+  document.head.appendChild(s);
+}
+function ecReady(cb){ecState==="ready"?cb():ecQueue.push(cb)}
+function checkout(){
+  if(!cart.length)return;
+  if(!navigator.onLine){info("Geen internet","Maak verbinding met internet om af te rekenen.");return}
+  $("#checkoutLoading").style.display="block";$("#checkoutView").classList.add("on");
+  loadEcwid();
+  const fallback=setTimeout(()=>{if(ecState!=="ready"){hideCheckout();checkoutByMail()}},15000);
+  ecReady(()=>{
+    clearTimeout(fallback);
+    const lines=cart.slice(),failed=[];
+    Ecwid.Cart.clear(()=>{(function next(){
+      const l=lines.shift();
+      if(!l){applyProfile(()=>{Ecwid.openPage("cart");if(failed.length)toast("Niet beschikbaar: "+failed.join(", "))});return}
+      const p=byId(l.id);
+      Ecwid.Cart.addProduct({id:Number(p.v[l.v][0]),quantity:l.n,callback:ok=>{if(!ok)failed.push(p.name);next()}});
+    })()});
+  });
+}
+/* Mijn gegevens: alleen op deze telefoon (localStorage) */
+let profile=JSON.parse(localStorage.getItem("app_profile")||"null");
+const PF={name:"pfName",email:"pfEmail",phone:"pfPhone",street:"pfStreet",postalCode:"pfZip",city:"pfCity",countryCode:"pfCountry"};
+function renderProfileSub(){$("#profSub").textContent=profile?`${profile.name||""}${profile.name&&profile.email?" · ":""}${profile.email||""}`:"Eén keer invullen, sneller afrekenen"}
+function openProfile(){
+  for(const k in PF)$("#"+PF[k]).value=(profile&&profile[k])||(k==="countryCode"?"NL":"");
+  $("#pfClear").style.display=profile?"block":"none";
+  $("#profileView").classList.add("on");
+}
+function closeProfile(){$("#profileView").classList.remove("on")}
+function saveProfile(){
+  const p={};for(const k in PF)p[k]=$("#"+PF[k]).value.trim();
+  profile=p;localStorage.setItem("app_profile",JSON.stringify(p));
+  renderProfileSub();closeProfile();toast("✓ Je gegevens zijn bewaard");
+}
+function clearProfile(){
+  if(!confirm("Weet je zeker dat je je gegevens wilt wissen?"))return;
+  profile=null;localStorage.removeItem("app_profile");renderProfileSub();closeProfile();toast("Je gegevens zijn gewist");
+}
+function applyProfile(done){
+  if(!profile||!profile.email)return done();
+  let finished=false;const fin=()=>{if(!finished){finished=true;done()}};
+  setTimeout(fin,4000);
+  Ecwid.Cart.setCustomerEmail(profile.email,()=>{
+    if(!profile.street)return fin();
+    Ecwid.Cart.setAddress({name:profile.name,street:profile.street,city:profile.city,postalCode:profile.postalCode,countryCode:profile.countryCode||"NL",phone:profile.phone},fin,fin);
+  },fin);
+}
+function rememberFromOrder(o){
+  if(profile||!o)return;
+  const c=o.customer||{},s=o.shippingPerson||o.shippingAddress||o.billingPerson||{};
+  const email=c.email||o.email;if(!email)return;
+  profile={name:s.name||c.name||"",email,phone:s.phone||"",street:s.street||"",postalCode:s.postalCode||"",city:s.city||"",countryCode:s.countryCode||"NL"};
+  localStorage.setItem("app_profile",JSON.stringify(profile));renderProfileSub();
+  setTimeout(()=>toast("✓ Je gegevens zijn bewaard voor de volgende keer"),1500);
+}
+function hideCheckout(){
+  $("#checkoutView").classList.remove("on");
+  if(ecState==="ready")Ecwid.Cart.get(c=>{
+    cart=(c.items||[]).filter(it=>ECWID_ID[it.product.id]).map(it=>{const m=ECWID_ID[it.product.id];return{id:m.p.id,v:m.i,n:it.quantity}});
+    saveAll();refresh();
+  });
+}
+function checkoutByMail(){
+  let total=0;
+  const lines=cart.map(l=>{const p=byId(l.id);total+=p.price*l.n;return `- ${l.n}x ${p.name}${p.v.length>1?` (model ${l.v+1})`:""} — ${eur(p.price*l.n)}`});
+  const body=`Hallo Shahed al Sham,\n\nIk wil graag de volgende producten bestellen:\n\n${lines.join("\n")}\n\nSubtotaal: ${eur(total)}\n\nNaam:\nAdres:\nTelefoon:\n`;
+  info("Kassa niet bereikbaar","De kassa laadt nu even niet. Je kunt je bestelling per e-mail sturen; je mailapp opent zo.");
+  setTimeout(()=>location.href=`mailto:shahedalsham46@gmail.com?subject=${encodeURIComponent("Bestelling via de app")}&body=${encodeURIComponent(body)}`,1200);
+}
+
+/* Navigatie */
+function tab(t){
+  closeP();
+  $$(".screen").forEach(s=>s.classList.toggle("on",s.id===t));
+  $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  if(t==="cats"&&!curCat)closeCat();
+}
+$$("#tabs button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="cats")curCat="";tab(b.dataset.t)});
+let tt;function toast(m){$("#toast").textContent=m;$("#toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("#toast").classList.remove("on"),1600)}
+function info(h,p){$("#mH").textContent=h;$("#mP").textContent=p;$("#modal").classList.add("on")}
+function refresh(){
+  renderFavs();renderCart();
+  const sc=$(".screen.on");const y=sc.scrollTop;
+  renderHome();if(curCat)$("#catGrid").innerHTML=P.filter(p=>p.cat===curCat).map(card).join("");
+  if($("#q").value)$("#q").dispatchEvent(new Event("input"));
+  sc.scrollTop=y;
+}
+renderHome();renderCats();refresh();renderProfileSub();
+/* Terug van de betaalpagina (bijv. Mollie): de kassa staat in de link (#!/...). Open de kassa meteen weer. */
+if(location.hash.startsWith("#!/")){$("#checkoutLoading").style.display="block";$("#checkoutView").classList.add("on");loadEcwid()}
+/* Alleen voor winkel-screenshots: #shot=home|cats|cat-flowers|product-oordopjes|cart|favs|more */
+(function(){
+  const m=location.hash.match(/^#shot=(.+)$/);if(!m)return;
+  const s=m[1];
+  if(s==="cart"||s==="favs"){
+    cart=[{id:"rode-rozen",v:0,n:1},{id:"oordopjes",v:2,n:2},{id:"horloge",v:1,n:1}];
+    favs=["echte-rozen","led-lijst","reaction","drinkfles"];refresh();
+  }
+  if(s.startsWith("product-"))openP(s.slice(8));
+  else if(s.startsWith("cat-"))openCat(s.slice(4));
+  else tab(s);
+})();
+</script>
+<script>
+(function(){var s=document.getElementById('splash');if(s){var done=false;function h(){if(done)return;done=true;s.classList.add('hide');setTimeout(function(){s&&s.parentNode&&s.parentNode.removeChild(s);},600);}setTimeout(h,1300);window.addEventListener('load',function(){setTimeout(h,800);});}
+var isStd=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(isIOS&&!isStd){var b=document.getElementById('iosbar');if(b){setTimeout(function(){b.classList.add('show');},2800);var x=document.getElementById('iosbarX');if(x)x.onclick=function(){b.classList.remove('show');};}}
+})();
+</script>
+</body>
+</html>
