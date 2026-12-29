@@ -499,7 +499,7 @@ function loadEcwid(){
   s.onload=()=>{
     xProductBrowser("categoriesPerRow=3","views=list(60)","categoryView=list","searchView=list",`id=my-store-${ECWID_STORE}`);
     Ecwid.OnAPILoaded.add(()=>{ecState="ready";ecQueue.splice(0).forEach(f=>f())});
-    Ecwid.OnPageLoaded.add(()=>{$("#checkoutLoading").style.display="none"});
+    Ecwid.OnPageLoaded.add(page=>{var t=(page&&page.type)||"";if(/CART|CHECKOUT|ORDER|PAYMENT/i.test(t)){$("#checkoutLoading").style.display="none";}});
     Ecwid.OnOrderPlaced.add(order=>{cart=[];saveAll();refresh();rememberFromOrder(order)});
   };
   s.onerror=()=>{ecState="failed"};
@@ -517,7 +517,7 @@ function checkout(){
     const lines=cart.slice(),failed=[];
     Ecwid.Cart.clear(()=>{(function next(){
       const l=lines.shift();
-      if(!l){applyProfile(()=>{Ecwid.openPage("cart");if(failed.length)toast("Niet beschikbaar: "+failed.join(", "))});return}
+      if(!l){applyProfile(()=>{Ecwid.openPage("cart");setTimeout(()=>{$("#checkoutLoading").style.display="none"},8000);if(failed.length)toast("Niet beschikbaar: "+failed.join(", "))});return}
       const p=byId(l.id);
       Ecwid.Cart.addProduct({id:Number(p.v[l.v][0]),quantity:l.n,callback:ok=>{if(!ok)failed.push(p.name);next()}});
     })()});
@@ -608,7 +608,7 @@ if(location.hash.startsWith("#!/")){$("#checkoutLoading").style.display="block";
 })();
 </script>
 <script>
-(function(){var s=document.getElementById('splash');if(s){var done=false;function h(){if(done)return;done=true;s.classList.add('hide');setTimeout(function(){s&&s.parentNode&&s.parentNode.removeChild(s);},600);}setTimeout(h,1300);window.addEventListener('load',function(){setTimeout(h,800);});}
+(function(){var s=document.getElementById('splash');if(s&&location.hash.indexOf('#!/')===0){if(s.parentNode)s.parentNode.removeChild(s);s=null;}if(s){var done=false;function h(){if(done)return;done=true;s.classList.add('hide');setTimeout(function(){s&&s.parentNode&&s.parentNode.removeChild(s);},600);}setTimeout(h,1300);window.addEventListener('load',function(){setTimeout(h,800);});}
 var isStd=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
 var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
 if(isIOS&&!isStd){var b=document.getElementById('iosbar');if(b){setTimeout(function(){b.classList.add('show');},2800);var x=document.getElementById('iosbarX');if(x)x.onclick=function(){b.classList.remove('show');};}}
