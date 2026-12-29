@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Even geduld…</title>
+<script>
+(function(){
+  var l = window.location;
+  var p = l.pathname || "";
+  // Blijf weg van /app/ zelf om een lus te voorkomen
+  if (p.indexOf("/app") === 0) { return; }
+  // Stuur onbekende paden (o.a. terugkeer van de betaling) naar de app,
+  // met eventuele betaal-/orderinfo (?... of #!/...) behouden.
+  var target = "/app/" + (l.search || "") + (l.hash || "");
+  l.replace(target);
+})();
+</script>
+<style>html,body{height:100%;margin:0}body{font-family:system-ui,sans-serif;background:#FBF6EA;color:#7A6A4F;display:flex;align-items:center;justify-content:center}</style>
+</head>
+<body>Even geduld…</body>
+</html>
