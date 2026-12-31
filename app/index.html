@@ -202,6 +202,8 @@ img{display:block;max-width:100%}
 .co-head span{margin-left:auto;display:flex;align-items:center;gap:5px;color:var(--ok);font-size:.8rem;font-weight:600}
 .co-body{flex:1;overflow-y:auto;padding:14px 14px 40px;user-select:text}
 .co-loading{text-align:center;color:var(--muted);padding:70px 0}
+/* Volledig dekkend laadscherm zodat de winkel-catalogus nooit doorflitst bij afrekenen */
+#checkoutLoading{position:fixed;inset:0;z-index:50;background:var(--cream);padding-top:42vh}
 .spin{width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--gold-soft);border-top-color:var(--gold);animation:rot 1s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
 
