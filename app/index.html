@@ -352,6 +352,7 @@ img{display:block;max-width:100%}
 
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('on')"><div class="box"><span class="logo" style="width:56px;height:56px;margin:0 auto;display:block"><img src="img/logo.webp" alt=""></span><h3 id="mH"></h3><p id="mP"></p><button class="btn btn-dark" style="width:100%" onclick="$('#modal').classList.remove('on')">Oké</button></div></div>
+<div class="modal" id="coRemind" onclick="if(event.target===this)this.classList.remove('on')"><div class="box"><span class="logo" style="width:56px;height:56px;margin:0 auto;display:block"><img src="img/logo.webp" alt=""></span><h3>Sneller afrekenen</h3><p>Vul je gegevens één keer in, dan vult de kassa voortaan alles vanzelf voor je in — naam, adres, stad en postcode. Dat scheelt elke keer typen.</p><button class="btn btn-gold" style="width:100%;margin-bottom:10px" onclick="coRemindFill()">Mijn gegevens invullen</button><button class="btn btn-dark" style="width:100%" onclick="coRemindSkip()">Nu zonder, ik typ zelf</button></div></div>
 
 <script>
 const IMG=(p,f)=>`https://d2j6dbq0eux0bg.cloudfront.net/images/140275781/products/${p}/${f}.jpg`;
@@ -509,6 +510,14 @@ function loadEcwid(){
 function ecReady(cb){ecState==="ready"?cb():ecQueue.push(cb)}
 function checkout(){
   if(!cart.length)return;
+  if(!profile||!profile.email||!profile.street){remindProfile();return}
+  doCheckout();
+}
+function remindProfile(){$("#coRemind").classList.add("on")}
+function coRemindFill(){$("#coRemind").classList.remove("on");window._coAfterSave=true;openProfile()}
+function coRemindSkip(){$("#coRemind").classList.remove("on");doCheckout()}
+function doCheckout(){
+  if(!cart.length)return;
   if(!navigator.onLine){info("Geen internet","Maak verbinding met internet om af te rekenen.");return}
   localStorage.setItem("co_ts",String(Date.now()));
   $("#checkoutLoading").style.display="block";$("#checkoutView").classList.add("on");
@@ -534,11 +543,13 @@ function openProfile(){
   $("#pfClear").style.display=profile?"block":"none";
   $("#profileView").classList.add("on");
 }
-function closeProfile(){$("#profileView").classList.remove("on")}
+function closeProfile(){$("#profileView").classList.remove("on");window._coAfterSave=false}
 function saveProfile(){
   const p={};for(const k in PF)p[k]=$("#"+PF[k]).value.trim();
   profile=p;localStorage.setItem("app_profile",JSON.stringify(p));
+  const go=window._coAfterSave&&p.email&&p.street;
   renderProfileSub();closeProfile();toast("✓ Je gegevens zijn bewaard");
+  if(go)setTimeout(doCheckout,300);
 }
 function clearProfile(){
   if(!confirm("Weet je zeker dat je je gegevens wilt wissen?"))return;
