@@ -406,6 +406,9 @@ body{color:#F1E8D3}
 .contact-list a:hover{background:rgba(242,207,107,.12)}
 .price .save{background:rgba(120,200,140,.16)}
 .checkout-view{background:#FBF6EA}
+/* Laadscherm dekt volledig af + winkel verborgen tot mandje/kassa klaar is (geen catalogus-flits) */
+#checkoutLoading{position:fixed;inset:0;z-index:95;background:#FBF6EA;padding-top:42vh;text-align:center}
+#checkoutView:not(.co-ready) #my-store-140275781{visibility:hidden}
 </style>
 </head>
 <body>
@@ -838,18 +841,23 @@ if(window.Ecwid&&Ecwid.OnAPILoaded){
   Ecwid.OnAPILoaded.add(()=>{ecLoaded=true;ecQueue.splice(0).forEach(f=>f());});
   Ecwid.OnOrderPlaced&&Ecwid.OnOrderPlaced.add(()=>{cart=[];save();renderCart();});
   Ecwid.OnPageLoaded.add(page=>{
-    if($("#checkoutView").classList.contains("on")){$("#checkoutLoading").style.display="none";return;}
-    if(location.hash.startsWith("#!/")&&page.type!=="CATEGORY")showCheckout(false);
+    var t=(page&&page.type)||"";
+    if($("#checkoutView").classList.contains("on")){
+      if(/CART|CHECKOUT|ORDER|PAYMENT/i.test(t)){$("#checkoutLoading").style.display="none";$("#checkoutView").classList.add("co-ready");}
+      return;
+    }
+    if(location.hash.startsWith("#!/")&&t!=="CATEGORY")showCheckout(false);
   });
 }
 function showCheckout(loading=true){
   closeAll();
   $("#checkoutLoading").style.display=loading?"block":"none";
+  $("#checkoutView").classList.toggle("co-ready",!loading);
   $("#checkoutView").classList.add("on");document.body.style.overflow="hidden";
   $("#checkoutView").scrollTop=0;
 }
 function hideCheckout(){
-  $("#checkoutView").classList.remove("on");document.body.style.overflow="";
+  $("#checkoutView").classList.remove("on");$("#checkoutView").classList.remove("co-ready");document.body.style.overflow="";
   if(ecLoaded)Ecwid.Cart.get(c=>{
     cart=(c.items||[]).filter(it=>ECWID_ID[it.product.id]).map(it=>{const m=ECWID_ID[it.product.id];return{key:m.p.id+":"+m.i,id:m.p.id,v:m.i,qty:it.quantity};});
     save();renderCart();
@@ -867,7 +875,7 @@ function checkout(){
     Ecwid.Cart.clear(()=>{
       (function next(){
         const l=lines.shift();
-        if(!l){Ecwid.openPage("cart");if(failed.length)toast("Niet beschikbaar: "+failed.join(", "));return;}
+        if(!l){Ecwid.openPage("cart");setTimeout(()=>{$("#checkoutLoading").style.display="none";$("#checkoutView").classList.add("co-ready");},8000);if(failed.length)toast("Niet beschikbaar: "+failed.join(", "));return;}
         const p=byId(l.id);
         Ecwid.Cart.addProduct({id:Number(p.v[l.v][0]),quantity:l.qty,callback:ok=>{if(!ok)failed.push(p.name);next();}});
       })();
