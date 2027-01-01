@@ -204,6 +204,8 @@ img{display:block;max-width:100%}
 .co-loading{text-align:center;color:var(--muted);padding:70px 0}
 /* Volledig dekkend laadscherm zodat de winkel-catalogus nooit doorflitst bij afrekenen */
 #checkoutLoading{position:fixed;inset:0;z-index:50;background:var(--cream);padding-top:42vh}
+/* Verberg de Ecwid-winkel tot het mandje/kassa echt geladen is (geen catalogus-flits) */
+#checkoutView:not(.co-ready) #my-store-140275781{visibility:hidden}
 .spin{width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--gold-soft);border-top-color:var(--gold);animation:rot 1s linear infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
 
@@ -503,7 +505,7 @@ function loadEcwid(){
   s.onload=()=>{
     xProductBrowser("categoriesPerRow=3","views=list(60)","categoryView=list","searchView=list",`id=my-store-${ECWID_STORE}`);
     Ecwid.OnAPILoaded.add(()=>{ecState="ready";ecQueue.splice(0).forEach(f=>f())});
-    Ecwid.OnPageLoaded.add(page=>{var t=(page&&page.type)||"";if(/CART|CHECKOUT|ORDER|PAYMENT/i.test(t)){$("#checkoutLoading").style.display="none";}});
+    Ecwid.OnPageLoaded.add(page=>{var t=(page&&page.type)||"";if(/CART|CHECKOUT|ORDER|PAYMENT/i.test(t)){$("#checkoutLoading").style.display="none";$("#checkoutView").classList.add("co-ready");}});
     Ecwid.OnOrderPlaced.add(order=>{localStorage.removeItem("co_ts");cart=[];saveAll();refresh();rememberFromOrder(order)});
   };
   s.onerror=()=>{ecState="failed"};
@@ -522,7 +524,7 @@ function doCheckout(){
   if(!cart.length)return;
   if(!navigator.onLine){info("Geen internet","Maak verbinding met internet om af te rekenen.");return}
   localStorage.setItem("co_ts",String(Date.now()));
-  $("#checkoutLoading").style.display="block";$("#checkoutView").classList.add("on");
+  $("#checkoutLoading").style.display="block";$("#checkoutView").classList.add("on");$("#checkoutView").classList.remove("co-ready");
   loadEcwid();
   const fallback=setTimeout(()=>{if(ecState!=="ready"){hideCheckout();checkoutByMail()}},15000);
   ecReady(()=>{
@@ -530,7 +532,7 @@ function doCheckout(){
     const lines=cart.slice(),failed=[];
     Ecwid.Cart.clear(()=>{(function next(){
       const l=lines.shift();
-      if(!l){applyProfile(()=>{Ecwid.openPage("cart");setTimeout(()=>{$("#checkoutLoading").style.display="none"},8000);if(failed.length)toast("Niet beschikbaar: "+failed.join(", "))});return}
+      if(!l){applyProfile(()=>{Ecwid.openPage("cart");setTimeout(()=>{$("#checkoutLoading").style.display="none";$("#checkoutView").classList.add("co-ready")},8000);if(failed.length)toast("Niet beschikbaar: "+failed.join(", "))});return}
       const p=byId(l.id);
       Ecwid.Cart.addProduct({id:Number(p.v[l.v][0]),quantity:l.n,callback:ok=>{if(!ok)failed.push(p.name);next()}});
     })()});
@@ -576,7 +578,7 @@ function rememberFromOrder(o){
 }
 function hideCheckout(){
   localStorage.removeItem("co_ts");
-  $("#checkoutView").classList.remove("on");
+  $("#checkoutView").classList.remove("on");$("#checkoutView").classList.remove("co-ready");
   if(ecState==="ready")Ecwid.Cart.get(c=>{
     cart=(c.items||[]).filter(it=>ECWID_ID[it.product.id]).map(it=>{const m=ECWID_ID[it.product.id];return{id:m.p.id,v:m.i,n:it.quantity}});
     saveAll();refresh();
@@ -609,7 +611,7 @@ function refresh(){
 }
 renderHome();renderCats();refresh();renderProfileSub();
 /* Terug van de betaalpagina (bijv. Mollie): de kassa staat in de link (#!/...). Open de kassa meteen weer. */
-(function(){var coTs=+localStorage.getItem("co_ts")||0;var ret=location.hash.indexOf("#!/")===0;var recent=coTs&&(Date.now()-coTs<5*60*1000);if(ret||recent){$("#checkoutLoading").style.display="block";$("#checkoutView").classList.add("on");loadEcwid();if(!ret){ecReady(function(){applyProfile(function(){Ecwid.openPage("cart");setTimeout(function(){$("#checkoutLoading").style.display="none"},8000)})})}}})();
+(function(){var coTs=+localStorage.getItem("co_ts")||0;var ret=location.hash.indexOf("#!/")===0;var recent=coTs&&(Date.now()-coTs<5*60*1000);if(ret||recent){$("#checkoutLoading").style.display="block";$("#checkoutView").classList.add("on");loadEcwid();if(!ret){ecReady(function(){applyProfile(function(){Ecwid.openPage("cart");setTimeout(function(){$("#checkoutLoading").style.display="none";$("#checkoutView").classList.add("co-ready")},8000)})})}}})();
 /* Alleen voor winkel-screenshots: #shot=home|cats|cat-flowers|product-oordopjes|cart|favs|more */
 (function(){
   const m=location.hash.match(/^#shot=(.+)$/);if(!m)return;
